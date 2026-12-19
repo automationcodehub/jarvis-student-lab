@@ -27,9 +27,9 @@ function makeExample(item,tool,href){
  '// Inside a Playwright test with { page } and expect\nawait page.goto('+quoted(href)+');\nawait page.locator(\'#reset\').click();\n'+steps+'\nawait expect(page.locator(\'#result\')).toHaveText('+result+');';
 }
 
-add('text-fields','Text Fields','Forms','Type, clear and submit text','Enter Prabu as the name and press Submit.','Hello, Prabu!','Locate the name by ID student-name and click the button with ID submit-name.',
+add('text-fields','Text Fields','Forms','Type, clear and submit text','Enter Jarvis as the name and press Submit.','Hello, Jarvis!','Locate the name by ID student-name and click the button with ID submit-name.',
 '<form id="name-form">'+input('student-name','Name','placeholder="Enter a name" autocomplete="off"')+'<button id="submit-name">Submit</button></form><details><summary>More text fields</summary>'+input('sample-password','Sample password','type="password" autocomplete="new-password" placeholder="Use dummy text only"')+'<label for="notes">Notes</label><textarea id="notes" placeholder="Write a note"></textarea></details>',
-({on,by,ok,warn})=>on('name-form','submit',e=>{e.preventDefault();const n=by('student-name').value.trim();if(n==='Prabu')ok();else warn(n?'Hello, '+n+'! Try the name Prabu.':'Enter a name first.');}),[type('student-name','Prabu'),hit('submit-name')]);
+({on,by,ok,warn})=>on('name-form','submit',e=>{e.preventDefault();const n=by('student-name').value.trim();if(n==='Jarvis')ok();else warn(n?'Hello, '+n+'! Try the name Jarvis.':'Enter a name first.');}),[type('student-name','Jarvis'),hit('submit-name')]);
 
 add('buttons','Buttons','Actions','Click and double-click','Click Start once. Then double-click Finish.','Both actions completed.','Use doubleClick in Selenium Actions or dblclick in Playwright after the first click.',
 '<div class="line">'+btn('begin','Start')+btn('finish','Finish','disabled')+'</div><p id="click-info">Waiting for Start.</p>',
@@ -45,10 +45,10 @@ add('dropdowns','Dropdowns','Forms','Single and multiple selection','Choose Chen
 ({by,tap,check})=>tap('apply-selection',()=>check(by('city').value==='chennai'&&Array.from(by('languages').selectedOptions,o=>o.value).join(',')==='java,ts','Choose Chennai, Java and TypeScript.')),
 [pick('city','chennai'),custom('Select languages = new Select('+find('languages')+');\nlanguages.selectByValue("java");\nlanguages.selectByValue("ts");',"await page.locator('#languages').selectOption(['java','ts']);"),hit('apply-selection')]);
 
-add('alerts','JavaScript Alerts','Browser','Alert, confirm and prompt','Open the name prompt, enter Prabu and accept.','Prompt accepted for Prabu.','Register a dialog handler before the click in Playwright. In Selenium, switch to the alert after clicking.',
+add('alerts','JavaScript Alerts','Browser','Alert, confirm and prompt','Open the name prompt, enter Jarvis and accept.','Prompt accepted for Jarvis.','Register a dialog handler before the click in Playwright. In Selenium, switch to the alert after clicking.',
 '<div class="line">'+btn('alert-open','Alert')+btn('confirm-open','Confirm')+btn('prompt-open','Name prompt')+'</div><p id="alert-log">No dialog opened yet.</p>',
-({tap,by,check,idle})=>{tap('alert-open',()=>{alert('Practice alert');idle();by('alert-log').textContent='Alert closed.'});tap('confirm-open',()=>{idle();by('alert-log').textContent=confirm('Confirm this demo?')?'Confirmed.':'Cancelled.'});tap('prompt-open',()=>{const s=prompt('Enter your name');by('alert-log').textContent=s===null?'Prompt cancelled.':'You entered '+s;check(s==='Prabu','Open Name prompt and enter Prabu.')})},
-[custom('','page.once("dialog", dialog => dialog.accept("Prabu"));'),hit('prompt-open'),custom('Alert box = wait.until(ExpectedConditions.alertIsPresent());\nbox.sendKeys("Prabu");\nbox.accept();','')]);
+({tap,by,check,idle})=>{tap('alert-open',()=>{alert('Practice alert');idle();by('alert-log').textContent='Alert closed.'});tap('confirm-open',()=>{idle();by('alert-log').textContent=confirm('Confirm this demo?')?'Confirmed.':'Cancelled.'});tap('prompt-open',()=>{const s=prompt('Enter your name');by('alert-log').textContent=s===null?'Prompt cancelled.':'You entered '+s;check(s==='Jarvis','Open Name prompt and enter Jarvis.')})},
+[custom('','page.once("dialog", dialog => dialog.accept("Jarvis"));'),hit('prompt-open'),custom('Alert box = wait.until(ExpectedConditions.alertIsPresent());\nbox.sendKeys("Jarvis");\nbox.accept();','')]);
 
 add('windows','Windows & Tabs','Browser','Switch browser windows','Open the report in a new browser tab. Select Confirm there, then return here.','Report confirmed.','Capture the original window handle or the popup event before opening the new report.',
 btn('open-report','Open report')+'<p class="micro">Allow the new tab for this practice exercise.</p>',
@@ -251,7 +251,7 @@ const tracks={
   skills:['Find elements by ID and CSS selector. Use an explicit wait when a control takes time to appear.',
           'Handle dropdowns, alerts, windows and nested frames with WebDriver.',
           'Write a TestNG test and use an assertion to compare the result with the text you expect.'],
-  sample:'// After submitting the Text Fields exercise\nString greeting = driver.findElement(By.id("result")).getText();\norg.testng.Assert.assertEquals(greeting, "Hello, Prabu!");'
+  sample:'// After submitting the Text Fields exercise\nString greeting = driver.findElement(By.id("result")).getText();\norg.testng.Assert.assertEquals(greeting, "Hello, Jarvis!");'
  },
  ts:{
   path:'playwright-typescript',label:'Playwright with TypeScript',logo:'playwright',
@@ -259,7 +259,7 @@ const tracks={
   skills:['Locate elements by label, role or CSS selector and fill in form fields.',
           'Use auto-waiting for actions and retrying assertions for delayed results.',
           'Handle dialogs, switch to a new tab and find elements inside nested frames.'],
-  sample:'// After submitting the Text Fields exercise\nawait expect(page.locator("#result")).toHaveText("Hello, Prabu!");'
+  sample:'// After submitting the Text Fields exercise\nawait expect(page.locator("#result")).toHaveText("Hello, Jarvis!");'
  }
 };
 const chapters=[
