@@ -11,10 +11,9 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://automationcodehub.github.io/jarvis-student-lab/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23031223' stroke='%2314f7fb' stroke-width='3'/%3E%3Cpath fill='%23fff' d='M6 16l18-8 18 8-18 8zM14 23v7l10 5 10-5v-7l-10 5z'/%3E%3Cpath d='M12 36l12 4 12-4' stroke='%23ffb834' fill='none' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./practice.css?v=80ef724">
-  <link rel="stylesheet" href="./course.css">
-  <script defer src="./jarvis.js?v=80ef724"></script>
-</head>
+  <link rel="stylesheet" href="./practice.css?v=00f0a05a80">
+<link rel="stylesheet" href="./course.css?v=d7b200e03b">
+<script defer src="./jarvis.js?v=c78cd86375"></script></head>
 <body data-page="landing">
   <a href="#content" id="skip">Skip to main content</a>
   <header class="mast">
@@ -23,7 +22,7 @@
       <nav class="main-nav" aria-label="Main" id="main-nav">
         <a href="#home" data-page-link="landing" aria-current="page">Home</a>
         <a href="#syllabus" data-page-link="outline">Courses</a>
-        <a href="#lab" data-page-link="practice">Practice Lab</a>
+        <a href="#prerequisites" data-page-link="setup">Prerequisites</a><a href="#lab" data-page-link="practice">Practice Lab</a>
         <button id="about" aria-haspopup="dialog">About Us</button>
       </nav>
       <div class="header-end">
@@ -47,7 +46,7 @@
               <a class="primary" id="begin-practice" href="#lab"><span data-symbol="code"></span>Start Practicing</a>
               <a class="outlined" id="course-syllabus" href="#syllabus"><span data-symbol="book"></span>View Syllabus</a>
             </div>
-          </div>
+<a class="setup-call" href="#prerequisites"><span data-symbol="list"></span><span class="new">New to automation?</span><span class="under">Prerequisites</span></a>          </div>
           <div class="robot-art" role="img" aria-label="JARVIS robot with a laptop and a passing login test"></div>
         </div>
       </section>
@@ -66,7 +65,83 @@
           </div>
         </div>
       </section>
+<div id="explore">
+<section><div class="wrap"><p class="kicker">The learning experience</p><h2>Why choose <span>JARVIS Technology?</span></h2>
+<div class="why">
+<article><span data-symbol="code"></span><h3>Practise in the browser</h3><p>Try 25 exercises, from filling out a form to working inside nested frames.</p><a href="#lab">Open Practice Lab</a></article>
+<article><span data-symbol="book"></span><h3>Compare two solutions</h3><p>Switch between Java and TypeScript to see how the same browser action works in each tool.</p><a href="#lab/text-fields">Try Text Fields</a></article>
+<article><span data-symbol="award"></span><h3>Check your work</h3><p>Compare the actual result with the expected outcome. Save completed exercises in this browser.</p><a href="#prerequisites">Check your setup</a></article>
+</div></div></section>
+<section><div class="wrap"><p class="kicker">Learning path</p><h2>Automation testing <span>roadmap</span></h2>
+<div class="journey"><div id="phases" role="group" aria-label="Choose a learning stage"></div><div id="phase" aria-live="polite"></div></div></div></section>
+<section><div class="wrap"><p class="kicker">Your toolkit</p><h2>Tools &amp; technologies <span>covered</span></h2>
+<div class="kits"><article><span class="tool-logo selenium-logo"></span><div><h3>Selenium with Java</h3><p>Java · WebDriver · Maven · TestNG · IntelliJ IDEA</p></div></article>
+<article><span class="tool-logo playwright-logo"></span><div><h3>Playwright with TypeScript</h3><p>TypeScript · Node.js · npm · Playwright Test · VS Code</p></div></article></div>
+<p class="extra">Explore further &nbsp; · &nbsp; Cucumber BDD &nbsp; · &nbsp; GitHub &nbsp; · &nbsp; Jenkins &nbsp; · &nbsp; Postman &nbsp; · &nbsp; SQL &nbsp; · &nbsp; Jira</p></div></section>
+<section><div class="wrap"><p class="kicker">Scenario previews</p><h2>Real-world <span>projects</span></h2>
+<div id="industries" role="group" aria-label="Choose a project"></div><div id="project" aria-live="polite"></div>
+</div></section>
+<section><div class="wrap teacher"><div class="teacher-art" aria-hidden="true"></div><div><p class="kicker">Meet your trainer</p><h2>JARVIS Technology <span>Trainer</span></h2>
+<p>Start with a user action, like selecting a delivery city. Your trainer shows you how to find the control, automate the action and check the result.</p><p>Then try the same scenario on your own and explain your approach in an interview.</p><button class="subtle" data-enquire>Ask about training</button></div></div></section>
+<section><div class="wrap"><p class="kicker">Student questions</p><h2>Frequently asked <span>questions</span></h2>
+<details open><summary>Can I start without coding experience?</summary><p>Yes. Try the exercises by hand first. The setup guide introduces the basics for writing your first test.</p></details>
+<details><summary>Do I need to install anything?</summary><p>Open the Practice Lab in a browser to try the controls. To run automation code on your own computer, follow the <a href="#prerequisites">setup checklist</a>.</p></details>
+<details><summary>Should I choose Selenium or Playwright?</summary><p>Choose Selenium if you want to practise Java. Choose Playwright if you prefer TypeScript. You can switch between them in every exercise.</p></details>
+<details><summary>How long is the course and what are the fees?</summary><p>Choose a course in the enquiry form to request the current schedule, duration and fees.</p></details>
+<details><summary>Does the course include a certificate or placement support?</summary><p>Ask the trainer to confirm the certificate requirements and interview support for your batch before enrolling.</p></details>
+<details><summary>How can I attend a free demo?</summary><p>Choose your course and preferred time below. Send the request on WhatsApp and wait for confirmation.</p></details></div></section>
+<section id="demo"><div class="wrap demo-grid"><div><p class="kicker">Try a class</p><h2>Book a <span>free demo</span></h2><p>Pick a course and a preferred time. The trainer will confirm an available slot on WhatsApp.</p></div>
+<form id="request-demo"><label>Your name<input name="student" placeholder="Jarvis" maxlength="60" autocomplete="given-name" required></label><label>Mobile number (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="+91"></label>
+<label>Course<select name="course"><option>Selenium with Java</option><option>Playwright with TypeScript</option></select></label>
+<label>Preferred batch<select name="batch"><option>Weekday mornings</option><option>Weekday evenings</option><option>Weekends</option></select></label>
+<label class="full">Email (optional)<input type="email" name="email" maxlength="100" autocomplete="email" placeholder="student@example.com"></label>
+<button class="primary full">Review WhatsApp request</button></form></div></section></div>
+</div><section id="setup" hidden>
+ <div class="welcome">
+  <div class="wrap setup-banner">
+   <div class="welcome-copy">
+    <p class="kicker">Before you start</p>
+    <h1>Course <span>Prerequisites</span></h1>
+    <p class="brief">Choose your course and set up your first automated test.</p>
+    <p class="lab-note"><span data-symbol="globe"></span><span>Just exploring? <a href="#lab">Open the Practice Lab</a> in your browser. No setup needed.</span></p>
+   </div>
+   <div class="mentor" aria-hidden="true">
+    <div class="mentor-bot"></div>
+    <div class="hologram">
+     <svg viewBox="0 0 208 143" fill="none">
+      <defs>
+       <linearGradient id="glass" x1="0" x2=".4" y1="0" y2="1"><stop stop-color="#146ba5" stop-opacity=".74"/><stop offset="1" stop-color="#03142d" stop-opacity=".9"/></linearGradient>
+       <linearGradient id="top" x1="0" x2="1" y1="0" y2=".25"><stop stop-color="#00e3ff"/><stop offset=".5" stop-color="#efffff"/><stop offset="1" stop-color="#05cbff"/></linearGradient>
+       <linearGradient id="light" x1="0" x2="1"><stop stop-color="#c3f5ff"/><stop offset="1" stop-color="#138de1"/></linearGradient>
+      </defs>
+      <rect x="4" y="4" width="200" height="135" rx="13" fill="url(#glass)" stroke="url(#top)" stroke-width="2.5"/>
+      <path d="M4 31h199" stroke="#158bc2"/>
+      <circle cx="19" cy="18" r="4" fill="#ff805e"/><circle cx="32" cy="18" r="4" fill="#ffc346"/><circle cx="45" cy="18" r="4" fill="#54f3a1"/>
+      <g stroke="url(#light)" stroke-linecap="round" stroke-width="6"><path d="M55 55h113m-113 30h82m-82 30h101"/></g>
+      <g stroke="#43ffd7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"><path d="m22 55 6 6 11-14m-17 38 6 6 11-14m-17 38 6 6 11-14"/></g>
+     </svg>
     </div>
+   </div>
+  </div>
+ </div>
+ <div class="wrap set-wrap">
+  <div class="stack-tabs" role="group" aria-label="Choose your course">
+    <button type="button" data-track="java" aria-pressed="true"><span class="tool-logo selenium-logo" aria-hidden="true"></span><span>Selenium <span class="pair">+ Java</span></span></button>
+    <button type="button" data-track="ts" aria-pressed="false"><span class="tool-logo playwright-logo" aria-hidden="true"></span><span>Playwright <span class="pair">+ TypeScript</span></span></button>
+  </div>
+  <div class="workbench">
+   <div class="checklist">
+    <div class="checklist-top">
+     <div class="progress-head"><h2>Setup checklist</h2><span id="done-text"></span></div>
+     <div class="pace" id="progress-rail" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0"><div></div></div>
+    </div>
+    <div class="step-list" id="step-list"></div>
+   </div>
+   <div id="pane-home"></div>
+  </div>
+  <div id="announcement" class="for-reader" role="status"></div>
+ </div>
+</section>
     <div class="wrap" id="outline" hidden></div>
     <div class="wrap" id="practice" hidden>
       <div class="lab-actions">

@@ -1,4 +1,5 @@
 
+
 'use strict';
 (()=>{
 const list=[], $=id=>document.getElementById(id);
@@ -142,7 +143,7 @@ add('slider','Slider','Forms','Set and verify a range','Move the volume slider t
 '<label for="volume">Volume</label><input type="range" id="volume" value="50" min="0" max="100" step="10"><div class="scale"><span>0</span><output id="volume-value" for="volume">50</output><span>100</span></div>',
 ({by,on,check})=>on('volume','input',()=>{const n=by('volume').value;by('volume-value').value=n;check(n==='70','Current volume is '+n+'. Aim for 70.')}),[key('volume','ARROW_RIGHT','ArrowRight'),key('volume','ARROW_RIGHT','ArrowRight')]);
 
-const paths={
+const paths={list:'M8 4H4v18h16V4h-4M9 2h6v4H9zM7 11l1 1 2-2m-3 7 1 1 2-2m3-5h4m-4 6h4',
 award:'M8 14 6 22l6-3 6 3-2-8M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z',
 search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z',
 code:'m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',
@@ -359,6 +360,236 @@ function reportPage(){
   }else $('report-note').textContent='Open the report from the Windows & Tabs exercise first.';
  };
 }
+const stages=[
+ ['Testing basics','Write a repeatable test','Start with a manual test case. Define the input, perform the action and compare the result with your expectation.','text-fields','Practise text fields'],
+ ['Java or TypeScript','Write your first script','Set up your editor, choose a language and learn how to submit a form from your first automation test.',null,'Open prerequisites'],
+ ['Browser automation','Choose a reliable locator','Use Selenium or Playwright to target the right element when several buttons have the same label.','locators','Try locators'],
+ ['Test frameworks','Build a reusable test','Explore TestNG or Playwright Test. Separate setup, actions and assertions, then reuse the steps in a Cucumber BDD scenario.','waits','Explore dynamic waits'],
+ ['Git & CI/CD','Run tests on a code change','Plan how to store the project in Git, trigger a test run in CI and investigate a failed check.','tables','Try a table assertion'],
+ ['Projects & interviews','Explain your test strategy','Practise describing a customer workflow, a failure case and how you would verify both.','auto-suggestion','Try a city search']
+];
+const scenarios=[
+ ['E-commerce','Check a shopping cart','Select a product variant, change the quantity and verify the total before checkout.','dropdowns','Dropdowns'],
+ ['Banking','Review a transfer','Cancel a simulated payment in the confirmation dialog and check that the balance stays unchanged.','dialog-box','Dialog Box'],
+ ['Healthcare','Schedule an appointment','Choose an appointment date and check that the confirmation shows the selected day.','date-picker','Date Picker'],
+ ['Airline booking','Find a destination','Type a city prefix, select a suggestion and verify the destination in the flight search.','auto-suggestion','Auto Suggestion'],
+ ['Logistics','Track a shipment','Find an order by its tracking number and verify the status in the same table row.','tables','Web Tables'],
+ ['HR management','Update a candidate’s stage','Move a candidate from screening to interview and verify the destination column.','drag-and-drop','Drag & Drop'],
+ ['Food delivery','Choose delivery preferences','Switch on order notifications and verify the setting before placing an order.','toggle','Toggle Switch']
+];
+function previewChoices(id,output,items,project){
+ const box=$(id);box.innerHTML=items.map((s,i)=>'<button type="button" data-option="'+i+'">'+esc(s[0])+'</button>').join('');
+ function select(n){
+  Array.from(box.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
+  const [name,title,body,path,cta]=items[n];
+  $(output).innerHTML='<p class="kicker">'+(project?'Project preview · '+esc(name):'Stage '+(n+1)+' of '+items.length)+'</p><h3>'+esc(title)+'</h3><p>'+esc(body)+'</p><a href="'+(path?'#lab/'+path:'#prerequisites')+'">'+(project?'Related exercise · ':'')+esc(cta)+'</a>';
+ }
+ box.onclick=e=>{const b=e.target.closest('button');if(b)select(Number(b.dataset.option))};select(0);
+}
+previewChoices('phases','phase',stages,false);
+previewChoices('industries','project',scenarios,true);
+$('request-demo').onsubmit=e=>{
+ e.preventDefault();
+ const form=new FormData(e.currentTarget);
+ const v=k=>String(form.get(k)||'').trim();
+ if(!v('student')){e.currentTarget.elements.student.focus();return}
+ const msg=['Hi JARVIS Technology, I’m '+v('student')+'.','I’d like a free demo of '+v('course')+'.','I prefer '+v('batch').toLowerCase()+'.',v('phone')&&'Mobile '+v('phone'),v('email')&&'Email '+v('email'),'Please confirm an available slot.'].filter(Boolean).join('\n');
+ helper('Review your demo request','<p style="white-space:pre-line">'+esc(msg)+'</p><p>Choose a number to open WhatsApp. Press Send there to request your demo.</p><div class="wa-options">'+contacts.map(phone=>'<a target="_blank" rel="noopener noreferrer" href="https://wa.me/'+phone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg)+'">WhatsApp '+esc(phone)+'</a>').join('')+'</div>');
+};
+
+const drawSetup=(()=>{
+const icons={
+ check:'m4.4 12 4.8 4.9L20 6',
+ globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20',
+ list:'M8 4H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v4H9zM7 11l1 1 2-2m-3 7 1 1 2-2m3-5h4m-4 6h4',
+ book:'M12 6c-3-2-7-2-10-2v14c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v14',x:'M6 6l12 12M6 18 18 6',
+ code:'m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18',cpu:'M5 5h14v14H5zM9 9h6v6H9zM8 2v3m4-3v3m4-3v3M8 19v3m4-3v3m4-3v3M2 8h3m-3 4h3m-3 4h3M19 8h3m-3 4h3m-3 4h3',
+ memory:'M2 6h20v11H2zM6 10v3m4-3v3m4-3v3m4-3v3M5 17v2m4-2v2m6-2v2m4-2v2',
+ drive:'M2 13l3-8h14l3 8v6H2zM2 13h20M6 16h.1M10 16h.1',
+ wifi:'M2 8c6-5 14-5 20 0M5 12c4-4 10-4 14 0M8 16c2-2 6-2 8 0M12 20h.01',
+ laptop:'M4 17V5h16v12M2 17h20l-2 3H4zM9 9h6',newTab:'M14 4h6v6M20 4l-9 9M10 5H4v15h15v-6',
+ down:'m6 9 6 6 6-6',copy:'M9 9h11v12H9zM5 15H3V3h11v2',
+ bolt:'M14 2 4 14h7l-1 8 10-12h-7L14 2Z',
+ tip:'M9 18h6m-5 3h4M8.5 15a7 7 0 1 1 7 0l-.5 1H9z',
+ download:'M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5',
+ window:'M2 4h20v16H2zM2 9h20M6 6.5h.01M9 6.5h.01',
+ java:'M3 13h14v2a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 14h2a3 3 0 0 1 0 6h-3M9 10c-6-6 5-5 0-9m5 9c-3-3 4-4 1-7',
+ node:'M12 2 3 7v10l9 5 9-5V7zM9 16V8l6 8V8',
+ edit:'M2 17V7l11 9 6-13 3 2v14l-3 2L7 12z',
+ terminal:'M3 5h18v14H3zM6 9l3 3-3 3m6 0h5', 
+ cube:'M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5',
+ cap:'M2 9l10-5 10 5-10 5L2 9ZM6 11v6q6 5 12 0v-6M22 9v7'
+};
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
+document.querySelectorAll('#setup [data-symbol]').forEach(e=>e.innerHTML=icon(e.dataset.symbol));
+const site='https://automationcodehub.github.io/jarvis-student-lab/';
+const targetUrl=site+'#lab/text-fields';
+const steps=['System requirements','Basic skills','Software downloads','Installation guide','Project setup','Verify installation','First automation script'];
+const tracks={java:{label:'Selenium with Java'},ts:{label:'Playwright with TypeScript'}};
+const guides={java:'https://www.selenium.dev/documentation/webdriver/getting_started/',ts:'https://playwright.dev/docs/intro'};
+const downloads={
+ java:[
+  ['java','JDK 21','Compile and run Java tests.','https://adoptium.net/temurin/releases/?version=21','tangerine'],
+  ['code','IntelliJ IDEA','Write and run your test code.','https://www.jetbrains.com/idea/download/','violet'],
+  ['cube','Apache Maven','Install libraries and run TestNG.','https://maven.apache.org/download.cgi','pink'],
+  ['globe','Google Chrome','Use this browser for your first test.','https://www.google.com/chrome/','blue']
+ ],
+ ts:[
+  ['node','Node.js LTS','Run TypeScript tests with Playwright.','https://nodejs.org/en/download','mint'],
+  ['edit','Visual Studio Code','Write and run your tests.','https://code.visualstudio.com/download','blue']
+ ]
+};
+const pom=['<project xmlns="http://maven.apache.org/POM/4.0.0">','  <modelVersion>4.0.0</modelVersion>','  <groupId>technology.jarvis</groupId>','  <artifactId>ui-practice</artifactId>','  <version>1.0</version>','  <properties>','    <maven.compiler.release>21</maven.compiler.release>','  </properties>','  <dependencies>','    <dependency>','      <groupId>org.seleniumhq.selenium</groupId>','      <artifactId>selenium-java</artifactId>','      <version>4.54.0</version>','    </dependency>','    <dependency>','      <groupId>org.testng</groupId>','      <artifactId>testng</artifactId>','      <version>7.11.0</version>','      <scope>test</scope>','    </dependency>','  </dependencies>','  <build>','    <plugins>','      <plugin>','        <groupId>org.apache.maven.plugins</groupId>','        <artifactId>maven-compiler-plugin</artifactId>','        <version>3.13.0</version>','      </plugin>','      <plugin>','        <groupId>org.apache.maven.plugins</groupId>','        <artifactId>maven-surefire-plugin</artifactId>','        <version>3.5.2</version>','      </plugin>','    </plugins>','  </build>','</project>'].join('\n');
+const programs={
+ java:['import java.time.Duration;','import org.openqa.selenium.*;','import org.openqa.selenium.chrome.ChromeDriver;','import org.openqa.selenium.support.ui.*;','import org.testng.Assert;','import org.testng.annotations.Test;','','public class GreetingTest {','    @Test','    public void greetsStudent() {','        WebDriver driver = new ChromeDriver();','        try {','            driver.get("'+targetUrl+'");','            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));','            wait.until(ExpectedConditions.visibilityOfElementLocated(','                By.id("student-name"))).sendKeys("Jarvis");','            driver.findElement(By.id("submit-name")).click();','            String greeting = driver.findElement(By.id("result")).getText();','            Assert.assertEquals(greeting, "Hello, Jarvis!");','        } finally {','            driver.quit();','        }','    }','}'].join('\n'),
+ ts:["import { test, expect } from '@playwright/test';","","test('greets a student', async ({ page }) => {","  await page.goto('"+targetUrl+"');","  await page.getByLabel('Name', { exact: true }).fill('Jarvis');","  await page.getByRole('button', { name: 'Submit', exact: true }).click();","  await expect(page.locator('#result')).toHaveText('Hello, Jarvis!');","});"].join('\n')
+};
+const small=window.matchMedia('(max-width: 780px)');
+const progress={java:new Set(),ts:new Set()};
+let active=0,collapsed=false;
+function external(href,label,kind=''){return '<a href="'+esc(href)+'" class="ext '+kind+'" target="_blank" rel="noopener noreferrer">'+label+icon('newTab')+'</a>'}
+function note(text){return '<div class="insight">'+icon('tip')+'<span>'+text+'</span></div>'}
+function codeBox(title,code){
+ return '<div class="block-code"><div><span>'+esc(title)+'</span><button type="button" data-copy>'+icon('copy')+'Copy</button></div><pre tabindex="0"><code>'+esc(code)+'</code></pre></div>';
+}
+function numbered(items){
+ return '<ol class="directions">'+items.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+}
+function description(s){return '<p class="description">'+s+'</p>'}
+function showStep(index){
+ const java=tool==='java', language=java?'Java':'TypeScript';
+ if(index===0){
+  const specs=[['cpu','Processor','Intel Core i3 or similar','blue'],['memory','Memory','8 GB RAM or more','violet'],['drive','Free space','10 GB of storage','tangerine'],['wifi','Internet','Stable connection','mint']];
+  return description('Our recommended laptop or desktop setup for running '+language+' tests.')+
+   '<div class="specs">'+specs.map(([symbol,title,value,color])=>'<div class="spec"><span class="spec-icon '+color+'">'+icon(symbol)+'</span><div><span>'+title+'</span><strong>'+value+'</strong></div></div>').join('')+'</div>'+
+    note(java?'For this course, we’ll run Java tests in Chrome using Selenium WebDriver.':'For this course, we’ll run TypeScript tests in Chromium. Playwright downloads the browser during setup.');
+ }
+ if(index===1){
+  return description('You can learn these skills as you go. Try each one in the practice area.')+numbered([
+   '<b>Manual testing</b> &nbsp; Type a name, select Submit and compare the greeting with the expected result.',
+   '<b>HTML and the DOM</b> &nbsp; Inspect the name field in your browser and look for its <code>id</code> attribute.',
+   '<b>Locators</b> &nbsp; Try the CSS selector <code>#student-name</code> or XPath <code>//*[@id="student-name"]</code>.',
+   '<b>'+language+' basics</b> &nbsp; Store a name in a variable. Use '+(java?'a method':'an async function')+' to repeat the test.'
+  ])+'<a class="ext" href="#lab/text-fields">Try the Text Fields exercise</a>';
+ }
+ if(index===2){
+  return description('Choose the download for your operating system on each official site.')+
+   '<div class="downloads">'+downloads[tool].map(([sym,name,caption,url,col])=>'<div class="package"><span class="spec-icon '+col+'">'+icon(sym)+'</span><span class="pkg-title"><strong>'+name+'</strong><span>'+caption+'</span></span><a class="get-link" href="'+esc(url)+'" aria-label="Download '+name+'" target="_blank" rel="noopener noreferrer">'+icon('download')+'Download</a></div>').join('')+'</div>'+
+   (java?'':note('The Node.js installer includes npm. We’ll add Playwright Test and Chromium from the terminal in Project setup.')) ;
+ }
+ if(index===3){
+  return description('Follow these steps on your computer. Skip any tools already installed.')+numbered(java?[
+   'Install the <b>Temurin JDK 21</b> package. Set <code>JAVA_HOME</code> to its installation folder and add the JDK’s <code>bin</code> folder to your PATH.',
+   'Open <b>IntelliJ IDEA</b> after installation. Select JDK 21 as the project SDK.',
+   'Extract the <b>Apache Maven</b> binary archive. Add its <code>bin</code> folder to PATH, then reopen the terminal.',
+   'Install <b>Chrome</b> and launch it once.'
+  ]:[
+   'Install a supported <b>Node.js LTS</b> release with npm. The course example uses Node.js 24.',
+   'Install <b>Visual Studio Code</b>. Create a new empty folder called <code>jarvis-practice</code> and open it in the editor.',
+   'In VS Code, choose <b>Terminal</b>, then <b>New Terminal</b>. Use that terminal for the next step.'
+  ])+external(java?'https://maven.apache.org/install.html':guides.ts,java?'Maven installation guide':'Playwright installation guide');
+ }
+ if(index===4){
+  if(java)return description('Create an empty folder called jarvis-practice. Save this file as pom.xml inside it, then open that folder in IntelliJ IDEA as a Maven project.')+
+   codeBox('pom.xml',pom)+note('Maven will fetch Selenium and TestNG for you. Use the terminal in the folder containing pom.xml.')+external(guides.java,'Selenium setup guide');
+  return description('In the terminal for your empty jarvis-practice folder, run the following command.')+
+    codeBox('Terminal','npm init playwright@latest')+numbered(['Choose <b>TypeScript</b> and keep <code>tests</code> as the test directory.','You can skip GitHub Actions for this exercise. Choose <b>Yes</b> when asked to install browsers.'])+
+    note('If you skipped installing browsers, run <code>npx playwright install chromium</code> in the same folder.')+external(guides.ts,'Playwright setup guide');
+ }
+ if(index===5){
+  return description('Run these commands one at a time in your project terminal. Check the output on your computer.')+
+   codeBox('Terminal',java?'java -version\njavac -version\nmvn -v\nmvn test-compile':'node --version\nnpm --version\nnpx playwright --version\nnpx playwright test --list')+
+   note(java?'Check that both Java tools use JDK 21. Maven should list the same JDK and finish with <b>BUILD SUCCESS</b>.':'Look for three version numbers and a list of tests. Keep the generated example test until you finish this check.')+
+   '<p class="body-copy">If a command is missing, reopen the terminal and recheck the installation steps. This checklist only records what you mark complete.</p>';
+ }
+ const file=java?'src/test/java/GreetingTest.java':'tests/greeting.spec.ts';
+ return description('Create <code>'+file+'</code> in your project. This test submits a name and checks the greeting on the live exercise page.')+codeBox(file,programs[tool])+codeBox('Run the test',java?'mvn -Dtest=GreetingTest test':'npx playwright test tests/greeting.spec.ts --project=chromium --headed')+
+   note('The test should pass when the page displays <b>Hello, Jarvis!</b>')+'<a class="ext" href="#lab/text-fields">Open the practice exercise</a>';
+}
+
+function loadProgress(){
+ for(const key of Object.keys(progress)){
+  try{
+   const data=JSON.parse(localStorage.getItem('jarvis.course.setup.'+key)||'[]');
+   progress[key]=new Set(data.filter(n=>Number.isInteger(n)&&n>=0&&n<steps.length));
+  }catch{}
+ }
+}
+function draw(aim=''){
+ const done=progress[tool],s=done.size,current=done.has(active),mobile=small.matches;
+ document.querySelectorAll('[data-track]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.track===tool?'true':'false'));
+ document.querySelectorAll('[data-site-syllabus]').forEach(a=>a.href=site+'#syllabus/'+(tool==='java'?'selenium-java':'playwright-typescript'));
+ $('done-text').textContent=s+' of '+steps.length+' done';
+ $('progress-rail').setAttribute('aria-valuenow',s);
+ $('progress-rail').firstElementChild.style.width=(100*s/steps.length)+'%';
+ const allComplete=s===steps.length;
+ const panel='<section class="detail" aria-labelledby="'+(mobile?'step-'+active:'active-heading')+'" id="step-details">'+
+   (mobile?'':'<p class="step-label">Step '+(active+1)+' of '+steps.length+'</p><h2 id="active-heading">'+steps[active]+'</h2>')+
+   showStep(active)+
+   '<div class="step-actions">'+(active?'<button class="back-step" data-back>Previous</button>':'')+
+   (allComplete?'<a class="primary" href="#lab">'+icon('code')+'Start Practicing</a>':
+   '<button class="primary" data-complete>'+(current?'Next step':icon('check')+'Mark complete')+'</button>')+
+   (current?'<button type="button" data-undo>Undo</button>':'')+'</div></section>';
+ $('pane-home').innerHTML=mobile?'':panel;
+ $('step-list').innerHTML=steps.map((label,i)=>{
+  const chosen=active===i&&!(mobile&&collapsed);
+  return '<div class="step-shell'+(chosen?' chosen':'')+(done.has(i)?' complete':'')+'"><button class="step-pick" id="step-'+i+'" data-index="'+i+'" '+
+       (chosen?'aria-current="step" aria-controls="step-details" ':'')+(mobile?'aria-expanded="'+chosen+'" ':'')+'><span class="dot">'+(done.has(i)?icon('check')+'<span class="for-reader">Completed</span>':(i+1))+'</span><span>'+label+'</span>'+icon('down')+'</button>'+(mobile&&chosen?panel:'')+'</div>'
+ }).join('');
+ if(aim){
+  const btn=$('step-'+active);
+  btn.focus({preventScroll:true});
+  if(mobile)btn.scrollIntoView({block:'start',behavior:'instant'});
+  else if(document.querySelector('.workbench').getBoundingClientRect().top < -5)document.querySelector('.workbench').scrollIntoView({block:'start',behavior:'instant'});
+ }
+}
+async function copyBlock(button){
+ const pre=button.closest('.block-code').querySelector('pre');
+ let ok=false;
+ try{await navigator.clipboard.writeText(pre.textContent);ok=true}catch{
+  const range=document.createRange();range.selectNodeContents(pre);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+  try{ok=document.execCommand('copy')}catch{}
+  if(ok)selection.removeAllRanges();
+ }
+ button.innerHTML=ok?icon('check')+'Copied':'Text selected';
+ if(!ok)$('announcement').textContent='Use the Copy command to copy the selected text.';
+ setTimeout(()=>button.innerHTML=icon('copy')+'Copy',2000);
+}
+$('setup').addEventListener('click',e=>{
+ const btn=e.target.closest('button');
+ if(!btn)return;
+ if(btn.hasAttribute('data-copy'))return copyBlock(btn);
+ if(btn.dataset.track){
+   pickTool(btn.dataset.track);
+   collapsed=false;
+   draw();$('announcement').textContent=tracks[tool].label+'. '+steps[active]+'.';
+   return;
+ }
+ const done=progress[tool];
+ if(btn.hasAttribute('data-index')){
+  const n=Number(btn.dataset.index);
+  collapsed=small.matches&&active===n&&!collapsed;active=n;
+ }else if(btn.hasAttribute('data-back')){
+  active=Math.max(active-1,0);collapsed=false;
+ }else if(btn.hasAttribute('data-complete')||btn.hasAttribute('data-undo')){
+  if(btn.hasAttribute('data-undo'))done.delete(active);
+  else{
+   const wasDone=done.has(active);done.add(active);
+   if(done.size<steps.length){
+    const next=steps.findIndex((_,i)=>i>active&&!done.has(i));
+    active=wasDone&&active<steps.length-1?active+1:next>=0?next:steps.findIndex((_,i)=>!done.has(i));
+   }
+  }
+  try{localStorage.setItem('jarvis.course.setup.'+tool,JSON.stringify([...done]))}catch{}
+  $('announcement').textContent=done.size===steps.length?'All seven steps complete. Practice Lab is ready.':done.size+' of seven steps done. '+steps[active]+'.';
+  collapsed=false;
+ }else return;
+ draw('focus');
+});
+small.addEventListener('change',()=>{collapsed=false;draw()});
+
+loadProgress();return draw;})();
 function render(event){
  const prev=selected,hash=location.hash;
  cleanup();menu(false);
@@ -368,12 +599,12 @@ function render(event){
  const report=hash==='#report';
  const track=Object.keys(tracks).find(key=>hash==='#syllabus/'+tracks[key].path);
  if(track)pickTool(track);
- const page=(report||selected||hash==='#lab'||hash==='#dashboard')?'practice':(track||hash==='#syllabus')?'outline':'landing';
+ const page=(report||selected||hash==='#lab'||hash==='#dashboard')?'practice':(track||hash==='#syllabus')?'outline':hash==='#prerequisites'?'setup':'landing';
  if(page==='landing'&&hash&&hash!=='#home'){
   try{history.replaceState(null,'',location.pathname+location.search+'#home')}catch{}
  }
  document.body.dataset.page=page;
- for(const id of ['landing','outline','practice'])$(id).hidden=id!==page;
+ for(const id of ['landing','outline','practice','setup'])$(id).hidden=id!==page;
  for(const link of document.querySelectorAll('[data-page-link]')){
   if(link.dataset.pageLink===page)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
@@ -384,6 +615,7 @@ function render(event){
  $('catalog').hidden=!!selected||report;
  $('exercise').hidden=!selected&&!report;
  let title='Automation Testing Course';
+ if(page==='setup'){drawSetup();title='Course prerequisites'}
  if(page==='outline'){syllabus();title=tracks[tool].label+' syllabus'}
  if(page==='practice'){
   if(report){reportPage();title='Practice report'}
@@ -399,4 +631,5 @@ function render(event){
 $('skip').onclick=e=>{e.preventDefault();$('content').focus()};
 window.addEventListener('hashchange',render);render();
 })();
+
 
