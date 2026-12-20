@@ -13,7 +13,21 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23031223' stroke='%2314f7fb' stroke-width='3'/%3E%3Cpath fill='%23fff' d='M6 16l18-8 18 8-18 8zM14 23v7l10 5 10-5v-7l-10 5z'/%3E%3Cpath d='M12 36l12 4 12-4' stroke='%23ffb834' fill='none' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./practice.css?v=00f0a05a80">
 <link rel="stylesheet" href="./course.css?v=sy2407">
-<script defer src="./jarvis.js?v=public25"></script></head>
+<script defer src="./jarvis.js?v=public25"></script><style>
+@media (min-width: 1000px) {
+  body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap, #practice, footer.wrap) {
+    width: calc(100% - clamp(48px, 6vw, 128px));
+  }
+  #catalog #cards {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(12px, 1.15vw, 24px);
+  }
+  #cards .card {min-width:0; padding-inline:clamp(8px, .8vw, 18px)}
+  #cards .card b {font-size:clamp(1rem, 1.36vw, 1.32rem)}
+  #cards .card small {text-wrap:balance}
+  #catalog .hero {min-height:clamp(222px, 17vw, 440px)}
+}
+</style></head>
 <body data-page="landing">
   <a href="#content" id="skip">Skip to main content</a>
   <header class="mast">
