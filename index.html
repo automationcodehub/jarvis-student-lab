@@ -13,7 +13,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23031223' stroke='%2314f7fb' stroke-width='3'/%3E%3Cpath fill='%23fff' d='M6 16l18-8 18 8-18 8zM14 23v7l10 5 10-5v-7l-10 5z'/%3E%3Cpath d='M12 36l12 4 12-4' stroke='%23ffb834' fill='none' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./practice.css?v=00f0a05a80">
 <link rel="stylesheet" href="./course.css?v=sy2407">
-<script defer src="./jarvis.js?v=public25"></script><style>
+<script defer src="./jarvis.js?v=courses50100"></script><style>
 #catalog #cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.15vw,24px);grid-auto-rows:1fr}
 body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,footer.wrap){width:calc(100% - clamp(12px,6vw,128px))}
 #cards .card{min-width:0;padding-inline:clamp(2px,.8vw,18px)}
@@ -44,6 +44,8 @@ body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,f
  #cards .gem{transform:translate(-50%,-50%) scale(.42)}
 }
 @media(max-width:359px){#cards .sprite{transform:translate(-50%,-50%) scale(.18)}}
+.sy .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.plans a{padding:14px;border:1px solid #395778;border-radius:12px}.plans a[aria-current]{background:#083244;border-color:#40f5ed}.plans strong{display:block;color:#51ecfa;font-size:1.2rem}.sy .brandmark{background:white;border-radius:6px;padding:3px;object-fit:contain;flex:none}.sy summary span{flex:1}.sy summary:after{margin:0}.sy time{white-space:nowrap;color:#ffd184;font-variant-numeric:tabular-nums}.sy ul{padding:0;margin:0}.sy li{display:flex;align-items:center;gap:12px;border-top:1px solid #21415d;padding:10px 0}.sy li span{flex:1}.sy select,#request-demo select{max-width:100%;min-width:0;text-overflow:ellipsis}.sy dialog{overflow:auto}
+@media(max-width:560px){.sy .plans a{font-size:14px;padding:10px}.sy details{padding:0 9px}.sy summary,.sy li{gap:6px;font-size:14px}.sy time{font-size:13px}.sy .brandmark{width:20px;height:20px}.course-info span{white-space:normal}}
 </style></head>
 <body data-page="landing">
   <a href="#content" id="skip">Skip to main content</a>
@@ -85,15 +87,10 @@ body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,f
         <div class="wrap">
           <h2 id="path-heading">Choose your learning path</h2>
           <div class="course-options">
-            <a class="path-card" href="#syllabus/selenium-java" aria-label="Selenium with Java syllabus">
-              <span class="tool-logo selenium-logo" aria-hidden="true"></span>
-              <span class="course-info"><strong>Selenium with Java</strong><span>WebDriver, locators and TestNG</span></span>
-            </a>
-            <a class="path-card" href="#syllabus/playwright-typescript" aria-label="Playwright with TypeScript syllabus">
-              <span class="tool-logo playwright-logo" aria-hidden="true"></span>
-              <span class="course-info"><strong>Playwright with TypeScript</strong><span>Locators, auto-waiting and assertions</span></span>
-            </a>
-          </div>
+<a class="path-card" href="#syllabus/selenium-java/50"><span class="tool-logo selenium-logo" aria-hidden="true"></span><span class="course-info"><strong>Selenium with Java</strong><span>50 hours · UI Automation Fundamentals</span></span></a>
+<a class="path-card" href="#syllabus/selenium-java/100"><span class="tool-logo selenium-logo" aria-hidden="true"></span><span class="course-info"><strong>Selenium with Java</strong><span>100 hours · Full Stack QA Automation</span></span></a>
+<a class="path-card" href="#syllabus/playwright-typescript/50"><span class="tool-logo playwright-logo" aria-hidden="true"></span><span class="course-info"><strong>Playwright with TypeScript</strong><span>50 hours · UI Automation Fundamentals</span></span></a>
+<a class="path-card" href="#syllabus/playwright-typescript/100"><span class="tool-logo playwright-logo" aria-hidden="true"></span><span class="course-info"><strong>Playwright with TypeScript</strong><span>100 hours · Full Stack QA Automation</span></span></a>          </div>
         </div>
       </section>
 <div id="explore">
@@ -118,12 +115,12 @@ body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,f
 <details open><summary>Can I start without coding experience?</summary><p>Yes. Try the exercises by hand first. The setup guide introduces the basics for writing your first test.</p></details>
 <details><summary>Do I need to install anything?</summary><p>Open the Practice Lab in a browser to try the controls. To run automation code on your own computer, follow the <a href="#prerequisites">setup checklist</a>.</p></details>
 <details><summary>Should I choose Selenium or Playwright?</summary><p>Choose Selenium if you want to practise Java. Choose Playwright if you prefer TypeScript. You can switch between them in every exercise.</p></details>
-<details><summary>How long is the course and what are the fees?</summary><p>Choose a course in the enquiry form to request the current schedule, duration and fees.</p></details>
+<details><summary>How long is the course and what are the fees?</summary><p>UI Automation Fundamentals takes 50 hours. Full Stack QA Automation takes 100 hours including Fundamentals. Ask for the current batch schedule and fees on WhatsApp.</p></details>
 <details><summary>Does the course include a certificate or placement support?</summary><p>Ask the trainer to confirm the certificate requirements and interview support for your batch before enrolling.</p></details>
 <details><summary>How can I attend a free demo?</summary><p>Choose your course and preferred time below. Send the request on WhatsApp and wait for confirmation.</p></details></div></section>
 <section id="demo"><div class="wrap demo-grid"><div><p class="kicker">Try a class</p><h2>Book a <span>free demo</span></h2><p>Pick a course and a preferred time. The trainer will confirm an available slot on WhatsApp.</p></div>
 <form id="request-demo"><label>Your name<input name="student" placeholder="Jarvis" maxlength="60" autocomplete="given-name" required></label><label>Mobile number (optional)<input type="tel" name="phone" autocomplete="tel" maxlength="20" placeholder="+91"></label>
-<label>Course<select name="course"><option>Selenium with Java</option><option>Playwright with TypeScript</option></select></label>
+<label>Course<select name="course"><option>Selenium with Java · 50h · UI Automation Fundamentals</option><option>Selenium with Java · 100h · Full Stack QA Automation</option><option>Playwright with TypeScript · 50h · UI Automation Fundamentals</option><option>Playwright with TypeScript · 100h · Full Stack QA Automation</option></select></label>
 <label>Preferred batch<select name="batch"><option>Weekday mornings</option><option>Weekday evenings</option><option>Weekends</option></select></label>
 <label class="full">Email (optional)<input type="email" name="email" maxlength="100" autocomplete="email" placeholder="student@example.com"></label>
 <button class="primary full">Review WhatsApp request</button></form></div></section></div>
