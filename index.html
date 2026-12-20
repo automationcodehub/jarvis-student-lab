@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
 <script>
-(()=>{let v='arc';try{v=localStorage.getItem('jarvis.theme')||'arc'}catch{}
-if(!['arc','light','dark','cyber','matrix','titanium','emerald','galaxy','system'].includes(v))v='arc';
+(()=>{let v='system';try{v=localStorage.getItem('jarvis.theme')||'system'}catch{}
+if(!['arc','light','dark','cyber','matrix','titanium','emerald','galaxy','system'].includes(v))v='system';
 const d=document.documentElement.dataset;d.choice=v;d.theme=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v})();
 </script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -325,7 +325,7 @@ SOFTWARE.
  <div class="palhead"><h2 id="palette-heading">Choose a theme</h2><button type="button" aria-label="Close theme picker" id="palclose">✕</button></div>
  <p>Choose a colour scheme for this browser.</p>
  <div id="schemes"></div>
- <div class="palfoot"><button type="button" id="palreset">Reset to Arc Reactor</button><button id="paldone" type="button">Done</button></div>
+ <div class="palfoot"><button type="button" id="palreset">Reset to System</button><button id="paldone" type="button">Done</button></div>
  <div id="palmsg" role="status"></div>
 </dialog>
 <script>
@@ -356,7 +356,7 @@ SOFTWARE.
  }
  trigger.onclick=()=>{dialog.showModal();grid.querySelector('[aria-pressed=true]').focus()};
  document.getElementById('palclose').onclick=document.getElementById('paldone').onclick=()=>dialog.close();
- document.getElementById('palreset').onclick=()=>pick('arc',true);
+ document.getElementById('palreset').onclick=()=>pick('system',true);
  dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
  pref.addEventListener('change',()=>{if(mode==='system')apply()});
  apply();
