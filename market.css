@@ -1,0 +1,28 @@
+.mtabs,.mrow{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.mtabs{margin:18px 0;border-bottom:1px solid var(--rim);gap:18px;font-size:clamp(13px,2vw,16px);font-weight:700}
+.mtabs a,.mtarget{display:inline-block;padding:12px 0}
+#practice:has(#catalog[hidden]) .mtabs{display:none}
+#market .mtabs a:last-child,#practice .mtabs a:first-child,.mtarget{color:var(--pop);border-bottom:3px solid}
+#store{padding:10px 0 50px;color:var(--fg)}
+#store h1{font-size:clamp(28px,4vw,42px);margin:4px auto 4px 0}
+#store h2{font-size:23px;margin:0 0 16px}
+#store p,#store li{color:var(--muted);margin:10px 0;line-height:1.6}
+#store :is(button,input,select){background:var(--raised,var(--canvas));color:var(--fg);border:1px solid var(--rim);padding:10px 14px;border-radius:11px;max-width:100%;font-size:15px;min-height:42px}
+#store button,#store summary{cursor:pointer;font-weight:650}
+#store button:hover{border-color:var(--pop)}
+#store .mbuy{background:var(--pop);color:var(--on);border-color:transparent}
+#store input{min-width:100px;flex:1}
+#store label{display:grid;gap:5px;margin:15px 0}
+.mlayout,#mgoods{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 310px;margin-top:20px;align-items:start}
+#mgoods{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mbox{border-radius:19px;padding:20px;border:1px solid var(--rim);background:var(--surface);min-width:0}
+#store .mphoto{display:block;width:100%;aspect-ratio:1.5;background-image:url(products.png);background-size:200% auto;border:0;border-radius:12px;margin-bottom:15px}
+#store .mname{padding:0;background:none;border:none;font-size:21px}
+#store strong{font-size:19px;margin-right:auto}
+#store progress{width:100%;accent-color:var(--pop)}
+#store summary,#store .mrow{margin:10px 0}
+#store pre{overflow:auto;font-size:13px;padding:14px;background:var(--canvas);color:var(--fg)}
+#store small,#store [role=status]{color:var(--pop);font-weight:bold}
+#store hr{border:0;border-top:1px solid var(--rim);margin:18px 0}
+@media(max-width:900px){.mlayout{grid-template-columns:100%}}
+@media(max-width:560px){#mgoods{grid-template-columns:100%}.mbox{padding:15px}#store h1{width:100%}#msearch{flex-basis:100%}}

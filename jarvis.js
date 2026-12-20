@@ -647,12 +647,12 @@ function render(event){
  const report=hash==='#report';
  const track=Object.keys(tracks).find(key=>['','/50','/100'].some(suffix=>hash==='#syllabus/'+tracks[key].path+suffix));
  if(track)pickTool(track);
- const page=(report||selected||hash==='#lab'||hash==='#dashboard')?'practice':(track||hash==='#syllabus')?'outline':hash==='#prerequisites'?'setup':'landing';
+ const page=hash==='#lab/market'?'market':(report||selected||hash==='#lab'||hash==='#dashboard')?'practice':(track||hash==='#syllabus')?'outline':hash==='#prerequisites'?'setup':'landing';
  if(page==='landing'&&hash&&hash!=='#home'){
   try{history.replaceState(null,'',location.pathname+location.search+'#home')}catch{}
  }
  document.body.dataset.page=page;
- for(const id of ['landing','outline','practice','setup'])$(id).hidden=id!==page;
+ for(const id of ['landing','outline','practice','setup','market'])$(id).hidden=id!==page;
  for(const link of document.querySelectorAll('[data-page-link]')){
   if(link.dataset.pageLink===page)link.setAttribute('aria-current','page');
   else link.removeAttribute('aria-current');
@@ -663,6 +663,7 @@ function render(event){
  $('catalog').hidden=!!selected||report;
  $('exercise').hidden=!selected&&!report;
  let title='Automation Testing Course';
+ if(page==='market'){window.showMarket();title='JARVIS Market'}
  if(page==='setup'){drawSetup();title='Course prerequisites'}
  if(page==='outline'){syllabus();title=tracks[tool].label+' syllabus'}
  if(page==='practice'){
