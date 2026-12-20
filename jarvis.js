@@ -24,9 +24,92 @@ const compare=(done,warn,state,feedback)=>state?done():warn(feedback);
 function makeExample(item,tool,href){
  const java=tool==='java',steps=item.steps.map(s=>s[tool]).join('\n');
  const result=quoted(item.expected);
- return java?'// Inside a Java test with WebDriver driver\ndriver.get('+quoted(href)+');\nWebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));\nwait.until(ExpectedConditions.elementToBeClickable(By.id("reset"))).click();\n'+steps+'\nwait.until(d -> '+result+'.equals(d.findElement(By.id("switch-status")).getText()));':
+ return java?'// Inside a Java test with WebDriver driver\ndriver.get('+quoted(href)+');\nWebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(8));\nwait.until(ExpectedConditions.elementToBeClickable(By.id("reset"))).click();\n'+steps+'\nwait.until(d -> '+result+'.equals(d.findElement(By.id("result")).getText()));':
  '// Inside a Playwright test with { page } and expect\nawait page.goto('+quoted(href)+');\nawait page.locator(\'#reset\').click();\n'+steps+'\nawait expect(page.locator(\'#result\')).toHaveText('+result+');';
 }
+
+add('text-fields','Text Fields','Forms','Type, clear and submit text','Enter Jarvis as the name and press Submit.','Hello, Jarvis!','Locate the name by ID student-name and click the button with ID submit-name.',
+'<form id="name-form">'+input('student-name','Name','placeholder="Enter a name" autocomplete="off"')+'<button id="submit-name">Submit</button></form><details><summary>More text fields</summary>'+input('sample-password','Sample password','type="password" autocomplete="new-password" placeholder="Use dummy text only"')+'<label for="notes">Notes</label><textarea id="notes" placeholder="Write a note"></textarea></details>',
+({on,by,ok,warn})=>on('name-form','submit',e=>{e.preventDefault();const n=by('student-name').value.trim();if(n==='Jarvis')ok();else warn(n?'Hello, '+n+'! Try the name Jarvis.':'Enter a name first.');}),[type('student-name','Jarvis'),hit('submit-name')]);
+
+add('buttons','Buttons','Actions','Click and double-click','Click Start once. Then double-click Finish.','Both actions completed.','Use doubleClick in Selenium Actions or dblclick in Playwright after the first click.',
+'<div class="line">'+btn('begin','Start')+btn('finish','Finish','disabled')+'</div><p id="click-info">Waiting for Start.</p>',
+({tap,by,on,ok,idle})=>{tap('begin',()=>{idle();by('finish').disabled=false;by('click-info').textContent='Now double-click Finish.'});on('finish','dblclick',()=>{by('click-info').textContent='Done';ok()})},
+[hit('begin'),custom('new Actions(driver).doubleClick('+find('finish')+').perform();',"await page.locator('#finish').dblclick();")]);
+
+add('choices','Checkboxes & Radio','Forms','Choose one or more options','Check Browser testing, select Morning and save.','Browser testing · Morning','Checkboxes allow several choices. The morning and evening radio buttons share the same name.',
+'<fieldset><legend>Topics</legend><label class="inline"><input type="checkbox" id="browser-testing"> Browser testing</label><label class="inline"><input type="checkbox" id="api-testing"> API testing</label></fieldset><fieldset><legend>Class time</legend><label class="inline"><input id="morning" type="radio" name="slot"> Morning</label><label class="inline"><input id="evening" type="radio" name="slot"> Evening</label></fieldset>'+btn('save-choices','Save choices'),
+({by,tap,check})=>tap('save-choices',()=>check(by('browser-testing').checked&&!by('api-testing').checked&&by('morning').checked,'Choose only Browser testing and Morning.')),[hit('browser-testing'),hit('morning'),hit('save-choices')]);
+
+add('dropdowns','Dropdowns','Forms','Single and multiple selection','Choose Chennai and select both Java and TypeScript. Apply the selection.','Chennai · Java · TypeScript','Use selectByValue for the city. Select both language options together with selectOption or one at a time with Selenium Select.',
+'<label for="city">City</label><select id="city"><option value="">Choose a city</option><option value="chennai">Chennai</option><option value="madurai">Madurai</option></select><label for="languages">Languages</label><select id="languages" multiple size="3"><option value="java">Java</option><option value="ts">TypeScript</option><option value="py">Python</option></select><p class="micro">Hold Ctrl or ⌘ to select multiple options.</p>'+btn('apply-selection','Apply'),
+({by,tap,check})=>tap('apply-selection',()=>check(by('city').value==='chennai'&&Array.from(by('languages').selectedOptions,o=>o.value).join(',')==='java,ts','Choose Chennai, Java and TypeScript.')),
+[pick('city','chennai'),custom('Select languages = new Select('+find('languages')+');\nlanguages.selectByValue("java");\nlanguages.selectByValue("ts");',"await page.locator('#languages').selectOption(['java','ts']);"),hit('apply-selection')]);
+
+add('alerts','JavaScript Alerts','Browser','Alert, confirm and prompt','Open the name prompt, enter Jarvis and accept.','Prompt accepted for Jarvis.','Register a dialog handler before the click in Playwright. In Selenium, switch to the alert after clicking.',
+'<div class="line">'+btn('alert-open','Alert')+btn('confirm-open','Confirm')+btn('prompt-open','Name prompt')+'</div><p id="alert-log">No dialog opened yet.</p>',
+({tap,by,check,idle})=>{tap('alert-open',()=>{alert('Practice alert');idle();by('alert-log').textContent='Alert closed.'});tap('confirm-open',()=>{idle();by('alert-log').textContent=confirm('Confirm this demo?')?'Confirmed.':'Cancelled.'});tap('prompt-open',()=>{const s=prompt('Enter your name');by('alert-log').textContent=s===null?'Prompt cancelled.':'You entered '+s;check(s==='Jarvis','Open Name prompt and enter Jarvis.')})},
+[custom('','page.once("dialog", dialog => dialog.accept("Jarvis"));'),hit('prompt-open'),custom('Alert box = wait.until(ExpectedConditions.alertIsPresent());\nbox.sendKeys("Jarvis");\nbox.accept();','')]);
+
+add('windows','Windows & Tabs','Browser','Switch browser windows','Open the report in a new browser tab. Select Confirm there, then return here.','Report confirmed.','Capture the original window handle or the popup event before opening the new report.',
+btn('open-report','Open report')+'<p class="micro">Allow the new tab for this practice exercise.</p>',
+({tap,ok,warn,dispose,by})=>{let other;tap('open-report',()=>{if(other&&!other.closed)other.close();other=window.open(location.href.split('#')[0]+'#report','_blank');if(!other)warn('Allow pop-ups for this page, then retry.')});const reply=e=>{if(other&&e.source===other&&e.origin===location.origin&&e.data==='jarvis-report-confirmed')ok()};window.addEventListener('message',reply);dispose(()=>{window.removeEventListener('message',reply);if(other&&!other.closed)other.close()})},
+[custom('String original = driver.getWindowHandle();\nvar before = driver.getWindowHandles();',"const popup = page.waitForEvent('popup');"),hit('open-report'),custom('String next = wait.until(d -> d.getWindowHandles().stream().filter(h -> !before.contains(h)).findFirst().orElse(null));\ndriver.switchTo().window(next);\nwait.until(ExpectedConditions.elementToBeClickable(By.id("confirm-report"))).click();\ndriver.close();\ndriver.switchTo().window(original);',"const report = await popup;\nawait report.locator('#confirm-report').click();\nawait report.close();\nawait page.bringToFront();")]);
+
+add('frames','Frames','Browser','Switch into nested iframes','Click Confirm inside the inner frame.','Inner frame confirmed.','Enter outer-frame, then inner-frame. Return to the main document to verify the result.',
+'<iframe id="outer-frame" title="Outer frame"></iframe>',
+({by,ok})=>{const frame=by('outer-frame');const doc=frame.contentDocument;doc.body.style.cssText='font:16px Arial;color:#183451;margin:14px';doc.body.innerHTML='Outer frame<iframe title="Inner frame" id="inner-frame" style="display:block;margin-top:14px;border:1px dashed #7aa8c4;border-radius:8px;width:97%;height:108px"></iframe>';const nested=doc.getElementById('inner-frame').contentDocument;nested.body.style.cssText='font:16px Arial;color:#183451;margin:13px';nested.body.innerHTML='Inner frame<br><button style="margin-top:9px;color:white;background:#135cce;border:0;border-radius:7px;padding:10px 18px;font-size:16px;cursor:pointer" id="confirm-frame">Confirm</button>';nested.getElementById('confirm-frame').onclick=ok;},
+[custom('driver.switchTo().frame("outer-frame");\ndriver.switchTo().frame("inner-frame");\n'+find('confirm-frame')+'.click();\ndriver.switchTo().defaultContent();',"await page.frameLocator('#outer-frame').frameLocator('#inner-frame').locator('#confirm-frame').click();")]);
+
+add('tables','Web Tables','Content','Find and update a row','Find order JT-102 by its order number and click Select in that row.','Selected JT-102.','Locate a row containing JT-102, then scope the button lookup to that row.',
+'<div class="table-wrap"><table id="orders"><thead><tr><th>Order</th><th>City</th><th>Action</th></tr></thead><tbody>'+['Chennai','Madurai','Salem'].map((c,i)=>'<tr><td>JT-10'+(i+1)+'</td><td>'+c+'</td><td>'+btn('choose-'+(i+1),'Select')+'</td></tr>').join('')+'</tbody></table></div>',
+({tap,by,check})=>[1,2,3].forEach(i=>tap('choose-'+i,()=>{by('orders').querySelectorAll('tbody tr').forEach((r,k)=>r.classList.toggle('selected',i===k+1));check(i===2,'The target order is JT-102.')})),
+[custom('driver.findElement(By.xpath("//tr[td[.=\'JT-102\']]//button")).click();',"await page.getByRole('row').filter({hasText:'JT-102'}).getByRole('button').click();")]);
+
+add('links','Links','Content','Check link destinations','Find the broken local link. Click it to confirm which destination is missing.','Missing target found.','Compare each link hash with the IDs in the page. This exercise uses local anchors and makes no external requests.',
+'<div class="line" id="shortcuts"><a href="#handbook" id="handbook-link">Handbook</a><a href="#archived-lesson" id="archive-link">Archive</a></div><p id="handbook">Handbook available</p>',
+({by,on,check})=>on('shortcuts','click',e=>{if(e.target.matches('a')){e.preventDefault();check(!by(e.target.hash.slice(1)),'This target exists. Try the other link.')}}),
+[custom('for (WebElement link : driver.findElements(By.cssSelector("#shortcuts a"))) {\n  String id = link.getDomAttribute("href").substring(1);\n  if (driver.findElements(By.id(id)).isEmpty()) { link.click(); break; }\n}',"const links = page.locator('#shortcuts a');\nfor (const a of await links.all()) {\n  const hash = await a.getAttribute('href');\n  if (hash && await page.locator(hash).count() === 0) await a.click();\n}")]);
+
+add('images','Images','Content','Identify broken images','Choose the image that failed to load.','Broken image detected.','A broken image is complete but has naturalWidth equal to zero. Check both properties.',
+'<div class="line" id="gallery"><button id="photo-a"><img alt="Mountains" src="data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 48"><rect width="90" height="48" fill="#78ddff"/><circle cx="68" cy="15" r="9" fill="#ffe26a"/><path d="M0 48L29 10L52 42L69 29L90 48" fill="#115887"/></svg>')+'">Image A</button><button id="photo-b"><img alt="Missing" src="data:image/png;base64,AA==">Image B</button></div>',
+({by,tap,check})=>['a','b'].forEach(l=>tap('photo-'+l,()=>{const img=by('photo-'+l).querySelector('img');check(img.complete&&img.naturalWidth===0,'That image loaded successfully.')})),
+[custom('for (WebElement img : driver.findElements(By.cssSelector("#gallery img"))) {\n  if ("true".equals(img.getDomProperty("complete")) && "0".equals(img.getDomProperty("naturalWidth"))) img.click();\n}',"for (const img of await page.locator('#gallery img').all()) {\n  if (await img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth === 0)) await img.click();\n}")]);
+add('date-picker','Date Picker','Forms','Set a calendar date','Choose 15 January 2027 and save.','Date saved for 15 Jan 2027.','The underlying input value uses yyyy-mm-dd, independent of your date display format.',
+input('visit-date','Class date','type="date"')+btn('save-date','Save date'),
+({tap,by,check})=>tap('save-date',()=>check(by('visit-date').value==='2027-01-15','Choose 15 January 2027.')),
+[custom('((JavascriptExecutor) driver).executeScript("arguments[0].value = \'2027-01-15\'; arguments[0].dispatchEvent(new Event(\'change\', { bubbles: true }));", '+find('visit-date')+');',"await page.locator('#visit-date').fill('2027-01-15');"),hit('save-date')]);
+
+add('mouse-actions','Mouse Actions','Actions','Hover and right-click','Move the pointer over the parcel, then right-click it. On touchscreens, tap it and choose Scan.','Parcel scanned.','Move to the parcel before running a context click. On a keyboard, focus the parcel and press Shift + F10.',
+btn('parcel','Parcel JT-24','class="zone"')+'<p id="hover-status">Waiting for pointer</p>'+btn('scan','Scan','hidden'),
+({on,by,tap,ok})=>{function hover(){by('hover-status').textContent='Parcel ready to scan.';by('scan').hidden=false}on('parcel','pointerenter',hover);on('parcel','focus',hover);tap('parcel',hover);on('parcel','contextmenu',e=>{e.preventDefault();if(!by('scan').hidden)ok()});on('parcel','keydown',e=>{if(e.shiftKey&&e.key==='F10'){e.preventDefault();ok()}});tap('scan',ok)},
+[custom('WebElement parcel = '+find('parcel')+';\nnew Actions(driver).moveToElement(parcel).contextClick().perform();',"await page.locator('#parcel').hover();\nawait page.locator('#parcel').click({button:'right'});")]);
+
+add('keyboard','Keyboard Actions','Actions','Send keys and submit','Type JARVIS and press Enter in the field.','JARVIS submitted.','Use Keys.ENTER or press("Enter"). Keep the focus in the input.',
+'<form id="key-form">'+input('key-input','Access word','enterkeyhint="go" autocomplete="off"')+'</form>',
+({on,by,check})=>on('key-form','submit',e=>{e.preventDefault();check(by('key-input').value==='JARVIS','Use the uppercase word JARVIS.')}),[type('key-input','JARVIS'),key('key-input','ENTER','Enter')]);
+
+add('files','File Upload & Download','Browser','Use a local sample file','Download the practice file, then choose it in the file input.','practice.txt selected.','Use the file input directly. The file stays in your browser. Point the example to the downloaded file on your machine.',
+'<a id="get-sample" href="data:text/plain;charset=utf-8,Hello%20JARVIS" download="practice.txt">Download practice.txt</a>'+input('upload','Choose a .txt file','type="file" accept=".txt"')+'<p id="filename">No file selected.</p>',
+({on,by,check})=>on('upload','change',()=>{const f=by('upload').files[0];by('filename').textContent=f?f.name:'No file selected.';check(f?.name==='practice.txt','Select the downloaded practice.txt file.')}),[custom('// Download practice.txt first. Adjust the local path if needed.\n'+find('upload')+'.sendKeys(java.nio.file.Path.of(System.getProperty("user.home"), "Downloads", "practice.txt").toAbsolutePath().toString());',"const pending = page.waitForEvent('download');\nawait page.locator('#get-sample').click();\nconst file = await pending;\nawait file.saveAs('practice.txt');\nawait page.locator('#upload').setInputFiles('practice.txt');")]);
+
+add('waits','Dynamic Waits','Browser','Wait for a delayed control','Click Request code, then click Verify once it becomes available.','Code verified.','Wait for the Verify button to become clickable. Avoid a fixed sleep.',
+'<div class="line">'+btn('request-code','Request code')+btn('verify-code','Verify','disabled')+'</div><p id="wait-note" role="status">Code not requested.</p>',
+({tap,by,later,ok})=>{tap('request-code',()=>{by('request-code').disabled=true;by('wait-note').textContent='Requesting code…';later(()=>{by('verify-code').disabled=false;by('wait-note').textContent='Ready to verify.'},1100)});tap('verify-code',ok)},[hit('request-code'),waitFor('verify-code')]);
+
+add('shadow-dom','Shadow DOM','Browser','Find a button in a shadow root','Click the Connect button inside the web component.','Component connected.','Use getShadowRoot() in Selenium. Playwright CSS locators pierce open shadow roots.',
+'<div id="device"></div>',
+({by,ok})=>{const root=by('device').attachShadow({mode:'open'});root.innerHTML='<style>button{font:600 16px system-ui;color:white;background:#1559c6;border:none;padding:12px 22px;border-radius:8px;cursor:pointer}</style><button id="connect">Connect</button>';root.getElementById('connect').onclick=ok;},
+[custom(find('device')+'.getShadowRoot().findElement(By.id("connect")).click();',"await page.locator('#device #connect').click();")]);
+
+add('scrolling','Scrolling','Actions','Scroll inside a panel','Scroll to the bottom of the list and click End of list.','End of list reached.','Scroll inside the list, then click the last control.',
+'<div class="scroller" id="scroll-list" tabindex="0" aria-label="Training list">'+Array.from({length:16},(_,i)=>'<div>Practice record '+(i+1)+'</div>').join('')+btn('last-item','End of list')+'</div>',
+({tap,by,check})=>tap('last-item',()=>{const box=by('scroll-list');check(box.scrollTop+box.clientHeight>=box.scrollHeight-16,'Scroll all the way to the bottom.')}),[custom('((JavascriptExecutor) driver).executeScript("arguments[0].scrollTop = arguments[0].scrollHeight;", '+find('scroll-list')+');',"await page.locator('#scroll-list').evaluate(el => el.scrollTop = el.scrollHeight);"),hit('last-item')]);
+
+add('locators','Locators','Content','Scope a locator to a card','Choose Enrol in the Testing course, leaving the Design course untouched.','Testing selected.','Both buttons have the same text. Scope the locator to the card with data-course="testing".',
+'<div class="line" id="course-list"><div class="mini" data-course="design">Design'+btn('design-enrol','Enrol')+'</div><div class="mini" data-course="testing">Testing'+btn('test-enrol','Enrol')+'</div></div>',
+({tap,ok,warn})=>{tap('design-enrol',()=>warn('That is the Design course.'));tap('test-enrol',ok)},
+[custom('driver.findElement(By.cssSelector("[data-course=\'testing\'] button")).click();',"await page.locator('[data-course=\"testing\"]').getByRole('button', {name:'Enrol'}).click();")]);
 
 add('auto-suggestion','Auto Suggestion','Forms','Pick a suggested city','Type Ch and choose Chennai from the suggestions.','Chennai selected.','Choose the suggestion itself. Typing the full city name alone does not select an option.',
 input('city-search','Destination','placeholder="Start typing a city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="city-list" autocomplete="off"')+'<div id="city-list" role="listbox" aria-label="Matching cities" hidden></div>',
@@ -102,7 +185,7 @@ function helper(title,body){$('guide-title').textContent=title;$('helper-content
 $('guide').onclick=()=>helper('How to practice','<ol><li>Choose Selenium + Java or Playwright + TypeScript. Both use the same practice page.</li><li>Open an exercise. Read the task and try the controls by hand. Select <b>Check result</b> to record completion in this browser.</li><li>Copy the exercise URL. In your IDE, open it with your test and repeat the task. Use a locator hint if you get stuck.</li><li>Open <b>Show solution</b> to compare your test. The examples run in your own test project.</li></ol><p>Use your own local file path if you downloaded this page. An online exercise link works for anyone with access to its site.</p><details><summary>Java setup</summary><p>Use a Selenium 4 test with an initialized driver. Common imports</p><pre>import org.openqa.selenium.*;\nimport org.openqa.selenium.interactions.Actions;\nimport org.openqa.selenium.support.ui.*;\nimport java.time.Duration;</pre></details><details><summary>TypeScript setup</summary><p>Paste the example inside a Playwright test.</p><pre>import { test, expect } from "@playwright/test";\n\ntest("UI practice", async ({ page }) =&gt; {\n  // Insert the example here.\n});</pre></details>');
 $('close-guide').onclick=()=>$('helper').close();
 $('progress').onclick=()=>{helper('My progress','<p>'+finished.size+' of '+list.length+' exercises completed in this browser.</p><progress value="'+finished.size+'" max="'+list.length+'"></progress><div id="done-links">'+list.filter(x=>finished.has(x.id)).map(x=>'<a href="#lab/'+x.id+'">'+icon('check')+esc(x.title)+'</a>').join('')+'</div><p class="dim">Completion is recorded when you select Check result after completing the exercise. Storage depends on your browser settings.</p>');$('done-links').onclick=()=>$('helper').close()};
-const sprites={'toggle':[231,607],buttons:[594,607],choices:[955,607],dropdowns:[1305,607],alerts:[231,815],windows:[594,815],frames:[955,815],tables:[1305,815]};
+const sprites={'text-fields':[231,607],buttons:[594,607],choices:[955,607],dropdowns:[1305,607],alerts:[231,815],windows:[594,815],frames:[955,815],tables:[1305,815]};
 const colors=['#37d4ff','#ff9941','#38ecb8','#ae86ff','#ffb532','#549bff','#20dfde','#c786ff'];
 function art(m){
  const xy=sprites[m.icon];
@@ -114,7 +197,7 @@ function available(){return list}
 function card(m){return '<a class="card" id="card-'+m.id+'" data-module="'+m.id+'" href="#lab/'+m.id+'">'+(finished.has(m.id)?'<span class="completed" aria-label="Complete">'+icon('check')+'</span>':'')+art(m)+'<b>'+esc(m.title)+'</b><small>'+esc(m.summary)+'</small></a>'}
 function display(){
  const pool=available(),term=query.toLowerCase().trim().replace(/[-&]/g,' ').replace(/\s+/g,' ');
- const results=pool.filter(m=>(category==='All'||category===m.group)&&term.split(' ').every(t=>(m.title+' '+m.id+' '+m.summary+' '+m.group+' '+({toggle:'toggle',choices:'radio checkbox',tabs:'tab navigation',slider:'range', 'drag-and-drop':'drag and drop', 'dialog-box':'dialogue modal', 'auto-suggestion':'autosuggestion', 'toggle':'textbox password textarea', files:'upload download',frames:'iframe',windows:'popup',buttons:'double click',tooltip:'tool tip'}[m.id]||'')).toLowerCase().includes(t)));
+ const results=pool.filter(m=>(category==='All'||category===m.group)&&term.split(' ').every(t=>(m.title+' '+m.id+' '+m.summary+' '+m.group+' '+({toggle:'toggle',choices:'radio checkbox',tabs:'tab navigation',slider:'range', 'drag-and-drop':'drag and drop', 'dialog-box':'dialogue modal', 'auto-suggestion':'autosuggestion', 'text-fields':'textbox password textarea', files:'upload download',frames:'iframe',windows:'popup',buttons:'double click',tooltip:'tool tip'}[m.id]||'')).toLowerCase().includes(t)));
  $('cards').innerHTML=results.map(card).join('');$('empty').hidden=results.length>0;$('counter').textContent=results.length;
  $('group-buttons').innerHTML=['All',...new Set(pool.map(m=>m.group))].map(g=>'<button data-group="'+g+'" aria-pressed="'+(category===g)+'">'+g+'</button>').join('');
 
@@ -123,7 +206,7 @@ function display(){
 function catalog(){
  $('heading').innerHTML='Automation <span>Practice Lab</span>';
  
- $('catalog').innerHTML='<section class="hero"><div class="hero-copy"><div class="eyebrow">Start here</div><h2>Test a toggle switch</h2><p>Turn on class reminders and verify the switch state.</p><a id="start-exercise" class="primary" href="#lab/toggle">'+icon('code')+'Start exercise</a></div><div class="hero-image" aria-hidden="true"></div></section><div class="library"><h2>UI Elements <span id="counter" role="status" aria-live="polite"></span></h2><label class="search">'+icon('search')+'<input type="search" id="filter" aria-label="Search modules" placeholder="Search modules" autocomplete="off"></label></div><div id="group-buttons" aria-label="Module categories"></div><div id="cards"></div><div id="empty" hidden><h3>No matching modules</h3><p>Try a different search or category.</p><button id="clear-filter" class="subtle">Clear filters</button></div>';
+ $('catalog').innerHTML='<section class="hero"><div class="hero-copy"><div class="eyebrow">Start here</div><h2>Test a text field</h2><p>Enter a name, click Submit and check the greeting.</p><a id="start-exercise" class="primary" href="#lab/text-fields">'+icon('code')+'Start exercise</a></div><div class="hero-image" aria-hidden="true"></div></section><div class="library"><h2>UI Elements <span id="counter" role="status" aria-live="polite"></span></h2><label class="search">'+icon('search')+'<input type="search" id="filter" aria-label="Search modules" placeholder="Search modules" autocomplete="off"></label></div><div id="group-buttons" aria-label="Module categories"></div><div id="cards"></div><div id="empty" hidden><h3>No matching modules</h3><p>Try a different search or category.</p><button id="clear-filter" class="subtle">Clear filters</button></div>';
  $('filter').value=query;
  $('filter').oninput=e=>{query=e.target.value;display()};
  $('group-buttons').onclick=e=>{const b=e.target.closest('button');if(!b)return;category=b.dataset.group;display();document.querySelector('[data-group="'+category+'"]').focus({preventScroll:true})};
@@ -169,7 +252,7 @@ const tracks={
   skills:['Find elements by ID and CSS selector. Use an explicit wait when a control takes time to appear.',
           'Handle dropdowns, alerts, windows and nested frames with WebDriver.',
           'Write a TestNG test and use an assertion to compare the result with the text you expect.'],
-  sample:'// After completing the Toggle Switch exercise\nString reminder = driver.findElement(By.id("switch-status")).getText();\norg.testng.Assert.assertEquals(reminder, "On");'
+  sample:'// After submitting the Text Fields exercise\nString greeting = driver.findElement(By.id("result")).getText();\norg.testng.Assert.assertEquals(greeting, "Hello, Jarvis!");'
  },
  ts:{
   path:'playwright-typescript',label:'Playwright with TypeScript',logo:'playwright',
@@ -177,7 +260,7 @@ const tracks={
   skills:['Locate elements by label, role or CSS selector and fill in form fields.',
           'Use auto-waiting for actions and retrying assertions for delayed results.',
           'Handle dialogs, switch to a new tab and find elements inside nested frames.'],
-  sample:'// After completing the Toggle Switch exercise\nawait expect(page.locator("#switch-status")).toHaveText("On");'
+  sample:'// After submitting the Text Fields exercise\nawait expect(page.locator("#result")).toHaveText("Hello, Jarvis!");'
  }
 };
 const contacts=['+91 80987 51688','+91 96779 51688'];
@@ -228,7 +311,7 @@ function syllabus(){
  f.onsubmit=e=>{e.preventDefault();const data=new FormData(f);const msg=['Hi Jarvis, please share the syllabus PDF.',...['student','mobile','email','experience','course','batch'].map(k=>k+' - '+data.get(k))].join('\n');window.open('https://wa.me/'+data.get('recipient')+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer')}
 }
 function about(){
- helper('About JARVIS Technology','<div class="motto">Learn Today. Engineer Tomorrow.</div><p>At JARVIS Technology, you learn automation testing by trying a task in the browser, then writing a test that repeats it.</p><p>Choose Selenium with Java or Playwright with TypeScript. Both courses use the same 7 free exercises, so you can compare how the two tools handle a task.</p><div class="cta-row"><a class="primary" href="#syllabus">View Syllabus</a><button class="subtle" type="button" data-enquire>Enquire Now</button></div>');
+ helper('About JARVIS Technology','<div class="motto">Learn Today. Engineer Tomorrow.</div><p>At JARVIS Technology, you learn automation testing by trying a task in the browser, then writing a test that repeats it.</p><p>Choose Selenium with Java or Playwright with TypeScript. Both courses use the same 25 exercises, so you can compare how the two tools handle a task.</p><div class="cta-row"><a class="primary" href="#syllabus">View Syllabus</a><button class="subtle" type="button" data-enquire>Enquire Now</button></div>');
 }
 function enquiry(){
  const choices={all:'Automation Testing',java:tracks.java.label,ts:tracks.ts.label};
@@ -294,19 +377,19 @@ function reportPage(){
  };
 }
 const stages=[
- ['Testing basics','Write a repeatable test','Start with a manual test case. Define the input, perform the action and compare the result with your expectation.','toggle','Practise toggles'],
- ['Java or TypeScript','Write your first script','Set up your editor, choose a language and learn how to toggle reminders from your first automation test.',null,'Open prerequisites'],
- ['Browser automation','Choose a reliable locator','Use Selenium or Playwright to target the right element when several buttons have the same label.','tooltip','Inspect a tooltip'],
- ['Test frameworks','Build a reusable test','Explore TestNG or Playwright Test. Separate setup, actions and assertions, then reuse the steps in a Cucumber BDD scenario.','dialog-box','Try a dialog'],
- ['Git & CI/CD','Run tests on a code change','Plan how to store the project in Git, trigger a test run in CI and investigate a failed check.','tabs','Check a tab'],
+ ['Testing basics','Write a repeatable test','Start with a manual test case. Define the input, perform the action and compare the result with your expectation.','text-fields','Practise text fields'],
+ ['Java or TypeScript','Write your first script','Set up your editor, choose a language and learn how to submit a form from your first automation test.',null,'Open prerequisites'],
+ ['Browser automation','Choose a reliable locator','Use Selenium or Playwright to target the right element when several buttons have the same label.','locators','Try locators'],
+ ['Test frameworks','Build a reusable test','Explore TestNG or Playwright Test. Separate setup, actions and assertions, then reuse the steps in a Cucumber BDD scenario.','waits','Explore dynamic waits'],
+ ['Git & CI/CD','Run tests on a code change','Plan how to store the project in Git, trigger a test run in CI and investigate a failed check.','tables','Try a table assertion'],
  ['Projects & interviews','Explain your test strategy','Practise describing a customer workflow, a failure case and how you would verify both.','auto-suggestion','Try a city search']
 ];
 const scenarios=[
- ['E-commerce','Check a shopping cart','Select a product variant, change the quantity and verify the total before checkout.','slider','Slider'],
+ ['E-commerce','Check a shopping cart','Select a product variant, change the quantity and verify the total before checkout.','dropdowns','Dropdowns'],
  ['Banking','Review a transfer','Cancel a simulated payment in the confirmation dialog and check that the balance stays unchanged.','dialog-box','Dialog Box'],
- ['Healthcare','Schedule an appointment','Choose an appointment date and check that the confirmation shows the selected day.','dialog-box','Dialog Box'],
+ ['Healthcare','Schedule an appointment','Choose an appointment date and check that the confirmation shows the selected day.','date-picker','Date Picker'],
  ['Airline booking','Find a destination','Type a city prefix, select a suggestion and verify the destination in the flight search.','auto-suggestion','Auto Suggestion'],
- ['Logistics','Track a shipment','Find an order by its tracking number and verify the status in the same table row.','auto-suggestion','Auto Suggestion'],
+ ['Logistics','Track a shipment','Find an order by its tracking number and verify the status in the same table row.','tables','Web Tables'],
  ['HR management','Update a candidate’s stage','Move a candidate from screening to interview and verify the destination column.','drag-and-drop','Drag & Drop'],
  ['Food delivery','Choose delivery preferences','Switch on order notifications and verify the setting before placing an order.','toggle','Toggle Switch']
 ];
@@ -356,7 +439,7 @@ const icons={
 const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>';
 document.querySelectorAll('#setup [data-symbol]').forEach(e=>e.innerHTML=icon(e.dataset.symbol));
 const site='https://automationcodehub.github.io/jarvis-student-lab/';
-const targetUrl=site+'#lab/toggle';
+const targetUrl=site+'#lab/text-fields';
 const steps=['System requirements','Basic skills','Software downloads','Installation guide','Project setup','Verify installation','First automation script'];
 const tracks={java:{label:'Selenium with Java'},ts:{label:'Playwright with TypeScript'}};
 const guides={java:'https://www.selenium.dev/documentation/webdriver/getting_started/',ts:'https://playwright.dev/docs/intro'};
@@ -374,8 +457,8 @@ const downloads={
 };
 const pom=['<project xmlns="http://maven.apache.org/POM/4.0.0">','  <modelVersion>4.0.0</modelVersion>','  <groupId>technology.jarvis</groupId>','  <artifactId>ui-practice</artifactId>','  <version>1.0</version>','  <properties>','    <maven.compiler.release>21</maven.compiler.release>','  </properties>','  <dependencies>','    <dependency>','      <groupId>org.seleniumhq.selenium</groupId>','      <artifactId>selenium-java</artifactId>','      <version>4.54.0</version>','    </dependency>','    <dependency>','      <groupId>org.testng</groupId>','      <artifactId>testng</artifactId>','      <version>7.11.0</version>','      <scope>test</scope>','    </dependency>','  </dependencies>','  <build>','    <plugins>','      <plugin>','        <groupId>org.apache.maven.plugins</groupId>','        <artifactId>maven-compiler-plugin</artifactId>','        <version>3.13.0</version>','      </plugin>','      <plugin>','        <groupId>org.apache.maven.plugins</groupId>','        <artifactId>maven-surefire-plugin</artifactId>','        <version>3.5.2</version>','      </plugin>','    </plugins>','  </build>','</project>'].join('\n');
 const programs={
- java:['import java.time.Duration;','import org.openqa.selenium.*;','import org.openqa.selenium.chrome.ChromeDriver;','import org.openqa.selenium.support.ui.*;','import org.testng.Assert;','import org.testng.annotations.Test;','','public class ReminderTest {','    @Test','    public void enablesReminders() {','        WebDriver driver = new ChromeDriver();','        try {','            driver.get("'+targetUrl+'");','            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));','            wait.until(ExpectedConditions.visibilityOfElementLocated(','                By.id("reminders"))).click();','            String reminder = driver.findElement(By.id("switch-status")).getText();','            Assert.assertEquals(reminder, "On");','        } finally {','            driver.quit();','        }','    }','}'].join('\n'),
- ts:["import { test, expect } from '@playwright/test';","","test('enables reminders', async ({ page }) => {","  await page.goto('"+targetUrl+"');","  await page.getByRole('switch', { name: 'Class reminders', exact: true }).click();","  await expect(page.locator('#switch-status')).toHaveText('On');","});"].join('\n')
+ java:['import java.time.Duration;','import org.openqa.selenium.*;','import org.openqa.selenium.chrome.ChromeDriver;','import org.openqa.selenium.support.ui.*;','import org.testng.Assert;','import org.testng.annotations.Test;','','public class GreetingTest {','    @Test','    public void greetsStudent() {','        WebDriver driver = new ChromeDriver();','        try {','            driver.get("'+targetUrl+'");','            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));','            wait.until(ExpectedConditions.visibilityOfElementLocated(','                By.id("student-name"))).sendKeys("Jarvis");','            driver.findElement(By.id("submit-name")).click();','            String greeting = driver.findElement(By.id("result")).getText();','            Assert.assertEquals(greeting, "Hello, Jarvis!");','        } finally {','            driver.quit();','        }','    }','}'].join('\n'),
+ ts:["import { test, expect } from '@playwright/test';","","test('greets a student', async ({ page }) => {","  await page.goto('"+targetUrl+"');","  await page.getByLabel('Name', { exact: true }).fill('Jarvis');","  await page.getByRole('button', { name: 'Submit', exact: true }).click();","  await expect(page.locator('#result')).toHaveText('Hello, Jarvis!');","});"].join('\n')
 };
 const small=window.matchMedia('(max-width: 780px)');
 const progress={java:new Set(),ts:new Set()};
@@ -399,11 +482,11 @@ function showStep(index){
  }
  if(index===1){
   return description('You can learn these skills as you go. Try each one in the practice area.')+numbered([
-   '<b>Manual testing</b> &nbsp; Turn reminders on and check the status.',
-   '<b>HTML and the DOM</b> &nbsp; Inspect the reminders switch in your browser and look for its <code>id</code> attribute.',
-   '<b>Locators</b> &nbsp; Try the CSS selector <code>#reminders</code> or XPath <code>//*[@id="reminders"]</code>.',
-   '<b>'+language+' basics</b> &nbsp; Store the expected state in a variable. Use '+(java?'a method':'an async function')+' to repeat the test.'
-  ])+'<a class="ext" href="#lab/toggle">Try the Toggle Switch exercise</a>';
+   '<b>Manual testing</b> &nbsp; Type a name, select Submit and compare the greeting with the expected result.',
+   '<b>HTML and the DOM</b> &nbsp; Inspect the name field in your browser and look for its <code>id</code> attribute.',
+   '<b>Locators</b> &nbsp; Try the CSS selector <code>#student-name</code> or XPath <code>//*[@id="student-name"]</code>.',
+   '<b>'+language+' basics</b> &nbsp; Store a name in a variable. Use '+(java?'a method':'an async function')+' to repeat the test.'
+  ])+'<a class="ext" href="#lab/text-fields">Try the Text Fields exercise</a>';
  }
  if(index===2){
   return description('Choose the download for your operating system on each official site.')+
@@ -435,9 +518,9 @@ function showStep(index){
    note(java?'Check that both Java tools use JDK 21. Maven should list the same JDK and finish with <b>BUILD SUCCESS</b>.':'Look for three version numbers and a list of tests. Keep the generated example test until you finish this check.')+
    '<p class="body-copy">If a command is missing, reopen the terminal and recheck the installation steps. This checklist only records what you mark complete.</p>';
  }
- const file=java?'src/test/java/ReminderTest.java':'tests/reminder.spec.ts';
- return description('Create <code>'+file+'</code> in your project. This test enables reminders and checks the status on the live exercise page.')+codeBox(file,programs[tool])+codeBox('Run the test',java?'mvn -Dtest=ReminderTest test':'npx playwright test tests/reminder.spec.ts --project=chromium --headed')+
-   note('The test should pass when the page displays <b>On</b>')+'<a class="ext" href="#lab/toggle">Open the practice exercise</a>';
+ const file=java?'src/test/java/GreetingTest.java':'tests/greeting.spec.ts';
+ return description('Create <code>'+file+'</code> in your project. This test submits a name and checks the greeting on the live exercise page.')+codeBox(file,programs[tool])+codeBox('Run the test',java?'mvn -Dtest=GreetingTest test':'npx playwright test tests/greeting.spec.ts --project=chromium --headed')+
+   note('The test should pass when the page displays <b>Hello, Jarvis!</b>')+'<a class="ext" href="#lab/text-fields">Open the practice exercise</a>';
 }
 
 function loadProgress(){
