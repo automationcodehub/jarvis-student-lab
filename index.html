@@ -14,19 +14,36 @@
   <link rel="stylesheet" href="./practice.css?v=00f0a05a80">
 <link rel="stylesheet" href="./course.css?v=sy2407">
 <script defer src="./jarvis.js?v=public25"></script><style>
-@media (min-width: 1000px) {
-  body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap, #practice, footer.wrap) {
-    width: calc(100% - clamp(48px, 6vw, 128px));
-  }
-  #catalog #cards {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(12px, 1.15vw, 24px);
-  }
-  #cards .card {min-width:0; padding-inline:clamp(8px, .8vw, 18px)}
-  #cards .card b {font-size:clamp(1rem, 1.36vw, 1.32rem)}
-  #cards .card small {text-wrap:balance}
-  #catalog .hero {min-height:clamp(222px, 17vw, 440px)}
+#catalog #cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.15vw,24px);grid-auto-rows:1fr}
+body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,footer.wrap){width:calc(100% - clamp(12px,6vw,128px))}
+#cards .card{min-width:0;padding-inline:clamp(2px,.8vw,18px)}
+#cards .card b{max-width:100%;overflow-wrap:anywhere;font-size:clamp(1rem,1.36vw,1.32rem)}
+#cards .card small{text-wrap:balance}
+@media(min-width:1000px){#catalog .hero{min-height:clamp(222px,17vw,440px)}}
+@media(max-width:1100px){
+ #cards .graphic{height:9vw;margin-top:0}
+ #cards .sprite{transform:translate(-50%,-50%) scale(.52)}
+ #cards .card b{font-size:clamp(10px,1.62vw,16px)}
 }
+@media(max-width:850px){
+ #cards .sprite{transform:translate(-50%,-50%) scale(.39)}
+ #cards .gem{transform:translate(-50%,-50%) scale(.7)}
+ #cards .card small{display:none}
+}
+@media(max-width:645px){
+ #catalog #cards{gap:1vw}
+ #cards .card{padding:8px 2px;border-radius:9px}
+ #cards .graphic{height:12vw}
+ #cards .sprite{transform:translate(-50%,-50%) scale(.28)}
+ #cards .gem{transform:translate(-50%,-50%) scale(.5)}
+ #cards .completed{top:2px;right:2px;width:13px;height:13px}
+ #cards .card b{font-size:clamp(10px,2.55vw,13px);letter-spacing:-.035em;text-wrap:balance}
+}
+@media(max-width:455px){
+ #cards .sprite{transform:translate(-50%,-50%) scale(.22)}
+ #cards .gem{transform:translate(-50%,-50%) scale(.42)}
+}
+@media(max-width:359px){#cards .sprite{transform:translate(-50%,-50%) scale(.18)}}
 </style></head>
 <body data-page="landing">
   <a href="#content" id="skip">Skip to main content</a>
