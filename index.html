@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+<script>
+(()=>{let v='arc';try{v=localStorage.getItem('jarvis.theme')||'arc'}catch{}
+if(!['arc','light','dark','cyber','matrix','titanium','emerald','galaxy','system'].includes(v))v='arc';
+const d=document.documentElement.dataset;d.choice=v;d.theme=v==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v})();
+</script>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Automation Testing Course · JARVIS Technology</title>
   <meta name="description" content="Learn Selenium with Java or Playwright with TypeScript at JARVIS Technology. Try 25 interactive UI automation exercises with hints and working examples.">
@@ -11,8 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://automationcodehub.github.io/jarvis-student-lab/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23031223' stroke='%2314f7fb' stroke-width='3'/%3E%3Cpath fill='%23fff' d='M6 16l18-8 18 8-18 8zM14 23v7l10 5 10-5v-7l-10 5z'/%3E%3Cpath d='M12 36l12 4 12-4' stroke='%23ffb834' fill='none' stroke-width='3'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./practice.css?v=00f0a05a80">
-<link rel="stylesheet" href="./course.css?v=sy2407">
+  <link rel="stylesheet" href="./themes.css?v=8colour1">
 <script defer src="./jarvis.js?v=courses50100"></script><style>
 #catalog #cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.15vw,24px);grid-auto-rows:1fr}
 body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,footer.wrap){width:calc(100% - clamp(12px,6vw,128px))}
@@ -44,20 +48,100 @@ body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,f
  #cards .gem{transform:translate(-50%,-50%) scale(.42)}
 }
 @media(max-width:359px){#cards .sprite{transform:translate(-50%,-50%) scale(.18)}}
-.sy .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.plans a{padding:14px;border:1px solid #395778;border-radius:12px}.plans a[aria-current]{background:#083244;border-color:#40f5ed}.plans strong{display:block;color:#51ecfa;font-size:1.2rem}.sy .brandmark{background:white;border-radius:6px;padding:3px;object-fit:contain;flex:none}.sy summary span{flex:1}.sy summary:after{margin:0}.sy time{white-space:nowrap;color:#ffd184;font-variant-numeric:tabular-nums}.sy ul{padding:0;margin:0}.sy li{display:flex;align-items:center;gap:12px;border-top:1px solid #21415d;padding:10px 0}.sy li span{flex:1}.sy select,#request-demo select{max-width:100%;min-width:0;text-overflow:ellipsis}.sy dialog{overflow:auto}
+.sy .plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.plans a{padding:14px;border:1px solid var(--rim);border-radius:12px}.plans a[aria-current]{background:var(--raised);border-color:var(--pop)}.plans strong{display:block;color:var(--pop);font-size:1.2rem}.sy .brandmark{background:white;border-radius:6px;padding:3px;object-fit:contain;flex:none}.sy summary span{flex:1}.sy summary:after{margin:0}.sy time{white-space:nowrap;color:var(--honey);font-variant-numeric:tabular-nums}.sy ul{padding:0;margin:0}.sy li{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rim);padding:10px 0}.sy li span{flex:1}.sy select,#request-demo select{max-width:100%;min-width:0;text-overflow:ellipsis}.sy dialog{overflow:auto}
 @media(max-width:560px){.sy .plans a{font-size:14px;padding:10px}.sy details{padding:0 9px}.sy summary,.sy li{gap:6px;font-size:14px}.sy time{font-size:13px}.sy .brandmark{width:20px;height:20px}.course-info span{white-space:normal}}
 
 #toolkit .techgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:24px}
-#toolkit .techgrid article{display:flex;flex-direction:column;padding:clamp(18px,2vw,30px);border:1px solid #25476a;border-radius:18px;background:linear-gradient(125deg,#0b2540,#061529)}
-#toolkit .techgrid article p{font-size:1rem;color:#bdd0e6}
+#toolkit .techgrid article{display:flex;flex-direction:column;padding:clamp(18px,2vw,30px);border:1px solid var(--rim);border-radius:18px;background:linear-gradient(125deg,var(--surface),var(--canvas))}
+#toolkit .techgrid article p{font-size:1rem;color:var(--muted)}
 #toolkit ul{list-style:none;display:flex;align-items:stretch;gap:8px;padding:0;margin:auto 0 0}
-#toolkit li{display:flex;flex:1;align-items:center;justify-content:flex-start;flex-direction:column;gap:10px;text-align:center;color:#eff9ff;font-size:.92rem;font-weight:600;line-height:1.25;background:#061429;border-radius:12px;padding:14px 4px}
+#toolkit li{display:flex;flex:1;align-items:center;justify-content:flex-start;flex-direction:column;gap:10px;text-align:center;color:var(--fg);font-size:.92rem;font-weight:600;line-height:1.25;background:var(--canvas);border-radius:12px;padding:14px 4px}
 #toolkit li img{display:block;background:#f5f9ff;border-radius:12px;padding:6px;object-fit:contain;box-shadow:0 3px 15px #14cbff18}
-#toolkit li:only-child{justify-content:center;flex-direction:row;gap:16px;font-size:1.12rem;background:linear-gradient(110deg,#142b59,#092f42);min-height:105px}
+#toolkit li:only-child{justify-content:center;flex-direction:row;gap:16px;font-size:1.12rem;background:linear-gradient(110deg,var(--raised),var(--raised));min-height:105px}
 #toolkit li:only-child img{background:#081528;border:1px solid #3a6181;width:60px;height:60px}
 @media(max-width:900px){#toolkit .techgrid{grid-template-columns:1fr}}
 @media(max-width:480px){#toolkit ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#toolkit li:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;justify-content:center}#toolkit li{font-size:.85rem;padding:10px 3px}#toolkit li img{width:42px;height:42px}}
 #toolkit .ai-tools li:first-child img{background:#081528;border:1px solid #3a6181}
+html[data-theme=arc]{--canvas:#0e0d0c;--surface:#191613;--raised:#252019;--fg:#fff9f0;--muted:#dacdbf;--rim:#755432;--pop:#ffa931;--end:#ffd470;--on:#211204;--honey:#ffd278;--lighting:grayscale(1) sepia(1) saturate(3.4) hue-rotate(341deg);--scheme:dark}
+.sw-arc{background:linear-gradient(116deg,#0e0d0c 45%,#ffa931 45% 73%,#ffd470 73%)}
+html[data-theme=light]{--canvas:#f6faff;--surface:#ffffff;--raised:#e7f1ff;--fg:#09203f;--muted:#405573;--rim:#a8bed7;--pop:#005abd;--end:#084aaa;--on:#ffffff;--honey:#934000;--lighting:none;--scheme:light}
+.sw-light{background:linear-gradient(116deg,#f6faff 45%,#005abd 45% 73%,#084aaa 73%)}
+html[data-theme=dark]{--canvas:#020e1c;--surface:#08182c;--raised:#102941;--fg:#f7fbff;--muted:#afc4db;--rim:#254263;--pop:#38ecff;--end:#41ffef;--on:#031525;--honey:#ffc05d;--lighting:none;--scheme:dark}
+.sw-dark{background:linear-gradient(116deg,#020e1c 45%,#38ecff 45% 73%,#41ffef 73%)}
+html[data-theme=cyber]{--canvas:#12051e;--surface:#220c34;--raised:#341245;--fg:#fff6ff;--muted:#e1c3eb;--rim:#79428a;--pop:#ff65e2;--end:#d595ff;--on:#220620;--honey:#ddacff;--lighting:hue-rotate(101deg) saturate(1.35);--scheme:dark}
+.sw-cyber{background:linear-gradient(116deg,#12051e 45%,#ff65e2 45% 73%,#d595ff 73%)}
+html[data-theme=matrix]{--canvas:#030b06;--surface:#07160c;--raised:#0e2715;--fg:#f0fff1;--muted:#b1d8be;--rim:#316a3b;--pop:#8aff56;--end:#3ce899;--on:#021408;--honey:#c4ff67;--lighting:grayscale(1) sepia(1) saturate(3) hue-rotate(65deg);--scheme:dark}
+.sw-matrix{background:linear-gradient(116deg,#030b06 45%,#8aff56 45% 73%,#3ce899 73%)}
+html[data-theme=titanium]{--canvas:#e6e9ec;--surface:#f9fafb;--raised:#d5dbe1;--fg:#141a22;--muted:#354251;--rim:#949faa;--pop:#283747;--end:#455367;--on:#ffffff;--honey:#374959;--lighting:grayscale(1);--scheme:light}
+.sw-titanium{background:linear-gradient(116deg,#e6e9ec 45%,#283747 45% 73%,#455367 73%)}
+html[data-theme=emerald]{--canvas:#041b16;--surface:#072b22;--raised:#104233;--fg:#f5fff8;--muted:#c0dece;--rim:#527562;--pop:#ffda83;--end:#f5b84e;--on:#1a1707;--honey:#6befbd;--lighting:hue-rotate(-55deg);--scheme:dark}
+.sw-emerald{background:linear-gradient(116deg,#041b16 45%,#ffda83 45% 73%,#f5b84e 73%)}
+html[data-theme=galaxy]{--canvas:#100d28;--surface:#201539;--raised:#302356;--fg:#fbf8ff;--muted:#d8c9ef;--rim:#665799;--pop:#d6adff;--end:#f9b7ee;--on:#1d0e35;--honey:#c0afff;--lighting:hue-rotate(65deg) saturate(1.3);--scheme:dark}
+.sw-galaxy{background:linear-gradient(116deg,#100d28 45%,#d6adff 45% 73%,#f9b7ee 73%)}
+html:root{color-scheme:var(--scheme);background:var(--canvas)}
+body .mast .topbar{gap:clamp(6px,1vw,16px)}
+body .header-end{gap:clamp(4px,.8vw,12px);flex:none}
+#palette-open,#palclose{border:1px solid var(--rim);color:var(--pop);background:var(--surface);width:42px;height:42px;padding:0;display:grid;place-items:center;border-radius:50%;flex:none}
+#palette-open svg{width:24px;height:24px}
+#palette-open:hover,#palette-open:focus-visible{border-color:var(--pop)}
+@media(min-width:861px){
+ body .mast .main-nav{gap:1.55vw;margin-right:0}
+ body .mast .main-nav :is(a,button),body .mast .contact-btn{font-size:clamp(.83rem,1.28vw,1.33rem)}
+ body .mast .identity{width:min(20vw,310px)}
+}
+@media(max-width:540px){
+ body .mast .identity{width:37vw}
+ #palette-open{width:36px;height:36px}
+ body .mast .contact-btn{font-size:clamp(12px,3.4vw,16px);padding:.65em .45em}
+ body .mast #menu-open{padding-inline:2px}
+}
+@media(max-width:359px){body .mast .identity{width:32vw}}
+#palette{background:var(--surface);color:var(--fg);border:1px solid var(--rim);width:min(94vw,510px);max-height:92dvh;overflow:auto;padding:clamp(15px,4vw,25px);border-radius:22px;margin:auto;box-shadow:0 24px 90px #0007}
+#palette::backdrop{background:#02051199;backdrop-filter:blur(6px)}
+.palhead,.palfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#palette h2{font-size:clamp(20px,4vw,26px)}
+#palette p,#palmsg{color:var(--muted);font-size:.9rem;margin:8px 0}
+#schemes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+#schemes button{border:1px solid var(--rim);background:var(--canvas);padding:8px;display:flex;flex-direction:column;align-items:stretch;gap:5px;color:var(--fg);font-size:clamp(13px,3vw,15px);text-align:left;border-radius:12px}
+#schemes button[aria-pressed=true]{color:var(--pop);outline:2px solid var(--pop);outline-offset:-1px}
+#schemes button[aria-pressed=true] span:after{content:'✓';float:right}
+#schemes i{display:block;height:clamp(22px,5vh,46px);border-radius:6px;box-shadow:inset 0 0 0 1px #8885}
+#schemes button:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px}
+#schemes .sw-system{width:42px;height:25px;background:linear-gradient(120deg,#f5f9ff 50%,#091a2d 50%)}
+#schemes button:last-child span{flex:1}
+#palreset{padding-inline:0;font-size:.9rem;color:var(--pop)}
+#paldone,html:not([data-theme=dark]) body .primary{background:linear-gradient(110deg,var(--pop),var(--end));color:var(--on);border-color:var(--pop)}
+#palmsg{min-height:1.4em;margin-bottom:0}
+html:not([data-theme=dark]) .intro-inner{background:radial-gradient(ellipse at 76% 50%,color-mix(in srgb,var(--pop) 15%,transparent),transparent 57%)}
+.robot-art,.hero-image,.mentor-bot,.syhero:after,.teacher-art{filter:var(--lighting,none)}
+html:not([data-theme=dark]) .robot-art{mask-image:radial-gradient(ellipse closest-side,#000 70%,transparent 108%);mask-composite:add}
+html:not([data-theme=dark]) .identity{filter:var(--lighting,none);border-radius:10px}
+html:is([data-theme=light],[data-theme=titanium]) .tool-logo{mix-blend-mode:normal;border-radius:10px}
+html:is([data-theme=light],[data-theme=titanium]) :is(.sprite,.gem){mix-blend-mode:normal}
+html:is([data-theme=light],[data-theme=titanium]) .graphic:has(.sprite){background:#07192c;border-radius:10px;overflow:hidden}
+html:not([data-theme=dark]) :is(.path-card,.card):hover{box-shadow:0 0 20px color-mix(in srgb,var(--pop) 22%,transparent);border-color:var(--pop)}
+html:not([data-theme=dark]) :is(.contact-btn:hover,.primary:hover){color:var(--on)}
+html:not([data-theme=dark]) .sy #pdfask{background:var(--pop);color:var(--on)}
+html:not([data-theme=dark]) .sy .sendwa{background:#49edac;color:#081627}
+html:not([data-theme=dark]) .wa-options a{background:#056047;color:white}
+html:not([data-theme=dark]) .intro-copy h1 span{color:var(--pop)}
+html[data-theme=arc] .course-intro{background:repeating-radial-gradient(circle at 73% 49%,transparent 0 8vw,#ffa82c16 8.05vw 8.16vw,transparent 8.22vw 9vw),var(--canvas)}
+html[data-theme=matrix] .course-intro{background:repeating-linear-gradient(90deg,transparent 0 24px,#59ff560c 24px 25px),var(--canvas)}
+html[data-theme=cyber] .course-intro{background:repeating-linear-gradient(123deg,transparent 0 12vw,#ff37d91c 12vw 12.16vw,transparent 12.2vw 15vw),var(--canvas)}
+html[data-theme=galaxy] .course-intro{background:radial-gradient(circle,#fff7 .7px,transparent 1px) 0 0/67px 73px,radial-gradient(ellipse at 70% 5%,#59278e,transparent 60%),var(--canvas)}
+html[data-theme=titanium] .course-intro{background:linear-gradient(123deg,#ccd1d7,#fdfdfd,#b4bac2,#eff2f5)}
+html[data-theme=emerald] .course-intro{background:linear-gradient(137deg,#031d17 37%,#07543c 65%,#ebc169 65.2%,#053b2c 65.5%)}
+#palette-open svg{display:block}
+#palette button:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
+#palette #schemes button:focus-visible{box-shadow:0 0 0 4px var(--surface),0 0 0 6px var(--honey)}
+#palette button{cursor:pointer}
+html body .mast .header-end{margin-left:auto}
+@media(min-width:861px){html body .mast .header-end{margin-left:0}}
+html .sy .sendwa{background:#49edac;color:#081627}
+html .primary{color:var(--on)}
+html .play dialog p{color:#10253b}
+html .sy .syhero h1{color:var(--fg)}
+html #explore .brandmark{background:white}
 </style></head>
 <body data-page="landing">
   <a href="#content" id="skip">Skip to main content</a>
@@ -71,6 +155,7 @@ body[data-page=practice]:has(#catalog:not([hidden])) :is(.mast .wrap,#practice,f
         <button id="about" aria-haspopup="dialog">About Us</button>
       </nav>
       <div class="header-end">
+<button type="button" id="palette-open" aria-label="Choose theme" aria-haspopup="dialog" aria-controls="palette"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2a10 10 0 1 0 0 20c2.8 0 3.1-2.5 1.8-4.1-1.3-1.7-.4-3.2 1.7-3.2H18c6.7 0 4.8-12.7-6-12.7Z"/><g fill="currentColor" stroke="none"><circle cx="6.4" cy="12" r="1.45"/><circle cx="9" cy="7.7" r="1.45"/><circle cx="14.1" cy="6.9" r="1.45"/><circle cx="17.6" cy="10.5" r="1.45"/></g></svg></button>
         <button class="contact-btn" data-enquire aria-haspopup="dialog">Enquire Now</button>
         <button type="button" id="menu-open" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -236,5 +321,46 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
  -->
+<dialog id="palette" aria-labelledby="palette-heading">
+ <div class="palhead"><h2 id="palette-heading">Choose a theme</h2><button type="button" aria-label="Close theme picker" id="palclose">✕</button></div>
+ <p>Choose a colour scheme for this browser.</p>
+ <div id="schemes"></div>
+ <div class="palfoot"><button type="button" id="palreset">Reset to Arc Reactor</button><button id="paldone" type="button">Done</button></div>
+ <div id="palmsg" role="status"></div>
+</dialog>
+<script>
+(()=>{
+ const dialog=document.getElementById('palette'), trigger=document.getElementById('palette-open'), grid=document.getElementById('schemes');
+ const names={arc:'Arc Reactor',light:'Light',dark:'Dark',cyber:'Cyberpunk',matrix:'Matrix',titanium:'Titanium',emerald:'Emerald',galaxy:'Galaxy',system:'System'};
+ const pref=matchMedia('(prefers-color-scheme: dark)');
+ let mode=document.documentElement.dataset.choice;
+ function apply(){
+  const theme=mode==='system'?(pref.matches?'dark':'light'):mode;
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.dataset.choice=mode;
+  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim();
+  trigger.title='Theme: '+names[mode];
+  trigger.setAttribute('aria-label','Choose theme, current theme '+names[mode]);
+  for(const button of grid.children)button.setAttribute('aria-pressed',String(mode===button.value));
+ }
+ function pick(key,reset=false){
+  mode=key;apply();
+  let msg=names[key]+' applied';
+  try{if(reset)localStorage.removeItem('jarvis.theme');else localStorage.setItem('jarvis.theme',key)}catch{msg+=' for this visit only'}
+  document.getElementById('palmsg').textContent=msg;
+ }
+ for(const [key,label] of Object.entries(names)){
+  const btn=document.createElement('button');btn.type='button';btn.value=key;
+  btn.innerHTML='<i aria-hidden="true" class="sw-'+key+'"></i><span>'+label+'</span>';
+  btn.onclick=()=>pick(key);grid.append(btn);
+ }
+ trigger.onclick=()=>{dialog.showModal();grid.querySelector('[aria-pressed=true]').focus()};
+ document.getElementById('palclose').onclick=document.getElementById('paldone').onclick=()=>dialog.close();
+ document.getElementById('palreset').onclick=()=>pick('arc',true);
+ dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
+ pref.addEventListener('change',()=>{if(mode==='system')apply()});
+ apply();
+})();
+</script>
 </body>
 </html>
