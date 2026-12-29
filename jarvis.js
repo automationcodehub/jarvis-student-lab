@@ -170,7 +170,8 @@ slider:'M3 7h6m4 0h8M3 17h10m4 0h4M13 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 17a2 2 0
 };
 function icon(id){return '<svg aria-hidden="true" focusable="false" class="icon" viewBox="0 0 24 24"><path d="'+(paths[id]||paths.code)+'"/></svg>'}
 document.querySelectorAll('[data-symbol]').forEach(e=>e.innerHTML=icon(e.dataset.symbol));
-const keybase='jarvis.practice.4.student.';
+const scope=window.studentScope||'';
+const keybase=scope+'jarvis.practice.4.student.';
 function read(k,d){try{return localStorage.getItem(keybase+k)||d}catch{return d}}
 function save(k,v){try{localStorage.setItem(keybase+k,v)}catch{}}
 let tool=read('lang','java')==='ts'?'ts':'java',selected,query='',category='All',cleanups=[],finished=new Set(),returnFocus;
@@ -558,7 +559,7 @@ function showStep(index){
 function loadProgress(){
  for(const key of Object.keys(progress)){
   try{
-   const data=JSON.parse(localStorage.getItem('jarvis.course.setup.'+key)||'[]');
+   const data=JSON.parse(localStorage.getItem(scope+'jarvis.course.setup.'+key)||'[]');
    progress[key]=new Set(data.filter(n=>Number.isInteger(n)&&n>=0&&n<steps.length));
   }catch{}
  }
@@ -629,7 +630,7 @@ $('setup').addEventListener('click',e=>{
     active=wasDone&&active<steps.length-1?active+1:next>=0?next:steps.findIndex((_,i)=>!done.has(i));
    }
   }
-  try{localStorage.setItem('jarvis.course.setup.'+tool,JSON.stringify([...done]))}catch{}
+  try{localStorage.setItem(scope+'jarvis.course.setup.'+tool,JSON.stringify([...done]))}catch{}
   $('announcement').textContent=done.size===steps.length?'All seven steps complete. Practice Lab is ready.':done.size+' of seven steps done. '+steps[active]+'.';
   collapsed=false;
  }else return;
@@ -678,6 +679,7 @@ function render(event){
  }else if(event)$('content').focus({preventScroll:true});
 }
 $('skip').onclick=e=>{e.preventDefault();$('content').focus()};
+window.studentLab=()=>({list,finished,tool,pickTool,menu});
 window.addEventListener('hashchange',render);render();
 })();
 

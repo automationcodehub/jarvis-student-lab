@@ -1,0 +1,20 @@
+#studentPanel{width:min(93vw,580px);max-height:88dvh;margin:auto;padding:clamp(18px,4vw,32px);border:0;border-radius:24px;background:#fffaf1;color:#28231c;box-shadow:0 24px 90px #120c0755;font:16px/1.5 system-ui;color-scheme:light;overflow-wrap:anywhere}
+#studentPanel::backdrop{background:#19150fcc;backdrop-filter:blur(5px)}
+#studentPanel :is(button,input,a){font:inherit;border:1px solid #c9bda9;border-radius:12px;padding:11px 14px;color:inherit;background:white;text-decoration:none;display:inline-block;cursor:pointer;min-height:44px}
+#studentPanel :is(button,a):hover{border-color:#166557}
+#studentPanel .primary{background:#14584b;color:white;border-color:#14584b}
+#studentPanel h2{font:bold 1.65rem/1.2 system-ui;margin:6px 0 16px;color:inherit}
+#studentPanel small{color:#775120;font-weight:bold;letter-spacing:.09em}
+#studentPanel p,#studentPanel label{display:block;margin:12px 0;color:inherit}
+#studentPanel input:not([type=checkbox]),#studentPanel .choice{width:100%;text-align:left;margin-top:6px}
+#studentPanel input[type=checkbox]{min-height:0;width:18px;height:18px}
+#studentPanel .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+#studentPanel .tile{flex:1 1 125px;background:#ece5d6;border-radius:15px;padding:14px}
+#studentPanel strong{display:block;font-size:1.4rem}
+#studentPanel progress{width:100%;accent-color:#14584b}
+#studentPanel .exit{float:right;padding:6px 12px}
+#studentPanel [role=alert]{color:#962819}
+#studentPanel .good{background:#cff0dc}
+#studentPanel .bad{background:#ffded3}
+@media(min-width:861px) and (max-width:1320px){body .mast .main-nav{gap:8px}body .mast .main-nav :is(a,button){font-size:13px;padding-inline:3px}}
+#studentPanel [hidden]{display:none}
